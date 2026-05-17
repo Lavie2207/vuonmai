@@ -1,0 +1,52 @@
+{
+  "name": "Vườn Mai Hữu Đức – Chấm Công",
+  "short_name": "Vườn Mai",
+  "description": "Hệ thống chấm công & tính lương Vườn Mai Hữu Đức",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#1a3a2a",
+  "theme_color": "#1a3a2a",
+  "lang": "vi",
+  "scope": "./",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshot-mobile.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Màn hình chấm công"
+    }
+  ],
+  "categories": ["business", "productivity"],
+  "shortcuts": [
+    {
+      "name": "Chấm Công",
+      "short_name": "Chấm Công",
+      "description": "Mở nhanh màn hình chấm công",
+      "url": "./index.html#chamcong",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Bảng Lương",
+      "short_name": "Lương",
+      "description": "Xem bảng lương tháng",
+      "url": "./index.html#luong-thang",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

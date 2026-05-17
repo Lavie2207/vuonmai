@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vườn Mai">
+<meta name="theme-color" content="#1a3a2a">
+<meta name="description" content="Hệ thống chấm công &amp; tính lương Vườn Mai Hữu Đức">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>VƯỜN MAI HỮU ĐỨC – Hệ Thống Chấm Công</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #c8972a;
+  --gold-light: #e8b84b;
+  --gold-pale: #fdf3dc;
+  --green-deep: #1a3a2a;
+  --green-mid: #2d5e3e;
+  --green-light: #4a8c5c;
+  --green-pale: #e8f5ec;
+  --cream: #faf7f0;
+  --ink: #1c1c1e;
+  --muted: #6b7280;
+  --border: #e2d9c8;
+  --white: #ffffff;
+  --red: #dc2626;
+  --blue: #2563eb;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.13);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  font-size: 14px;
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 60%, #3a7a50 100%);
+  padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 68px;
+  box-shadow: 0 2px 12px rgba(26,58,42,0.4);
+  position: sticky; top: 0; z-index: 100;
+}
+.header-brand { display: flex; align-items: center; gap: 14px; }
+.header-logo {
+  width: 48px; height: 48px;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 3px rgba(200,151,42,.4);
+  overflow: hidden; background: transparent;
+}
+.header-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.header-title { color: var(--white); }
+.header-title h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700; line-height: 1.1;
+}
+.header-title p { font-size: 11px; opacity: .7; letter-spacing: .5px; }
+.header-meta { display: flex; align-items: center; gap: 16px; }
+.header-date { color: rgba(255,255,255,.75); font-size: 12px; text-align: right; }
+.header-badge {
+  background: var(--gold); color: var(--green-deep);
+  padding: 5px 12px; border-radius: 20px;
+  font-size: 11px; font-weight: 700; letter-spacing: .4px;
+}
+
+/* ── TABS ── */
+.tabs-wrapper {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  display: flex; gap: 0;
+  box-shadow: var(--shadow-sm);
+}
+.tab-btn {
+  padding: 14px 22px;
+  border: none; background: none; cursor: pointer;
+  font-family: inherit; font-size: 13px; font-weight: 500;
+  color: var(--muted); border-bottom: 3px solid transparent;
+  transition: all .2s; display: flex; align-items: center; gap: 7px;
+  white-space: nowrap;
+}
+.tab-btn:hover { color: var(--green-mid); }
+.tab-btn.active { color: var(--green-mid); border-bottom-color: var(--gold); font-weight: 700; }
+.tab-icon { font-size: 15px; }
+
+/* ── LAYOUT ── */
+.main { padding: 20px 24px; max-width: 100%; margin: 0 auto; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
+}
+.card-header {
+  padding: 16px 22px; background: linear-gradient(90deg, var(--green-pale), var(--white));
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.card-header h2 { font-size: 15px; font-weight: 700; color: var(--green-deep); display: flex; align-items: center; gap: 8px; }
+.card-body { padding: 20px 22px; }
+
+/* ── STAT CARDS ── */
+.stats-row { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 16px; margin-bottom: 24px; }
+.stat-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 20px;
+  box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
+}
+.stat-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+}
+.stat-card.gold::before { background: var(--gold); }
+.stat-card.green::before { background: var(--green-light); }
+.stat-card.blue::before { background: var(--blue); }
+.stat-card.red::before { background: var(--red); }
+.stat-label { font-size: 11px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .5px; }
+.stat-value { font-size: 24px; font-weight: 800; color: var(--ink); margin-top: 4px; }
+.stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ── FORMS ── */
+.form-row { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 14px; margin-bottom: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-label { font-size: 12px; font-weight: 600; color: var(--green-deep); }
+.form-control {
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+  padding: 9px 12px; font-family: inherit; font-size: 13px;
+  background: var(--white); color: var(--ink);
+  transition: border-color .2s, box-shadow .2s; outline: none;
+}
+.form-control:focus { border-color: var(--green-light); box-shadow: 0 0 0 3px rgba(74,140,92,.12); }
+select.form-control { cursor: pointer; }
+
+/* ── BUTTONS ── */
+.btn {
+  padding: 9px 18px; border: none; border-radius: var(--radius-sm);
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all .18s; display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-primary { background: var(--green-mid); color: var(--white); }
+.btn-primary:hover { background: var(--green-deep); box-shadow: var(--shadow-md); }
+.btn-gold { background: var(--gold); color: var(--green-deep); }
+.btn-gold:hover { background: var(--gold-light); }
+.btn-danger { background: #fee2e2; color: var(--red); }
+.btn-danger:hover { background: var(--red); color: var(--white); }
+.btn-sm { padding: 5px 11px; font-size: 12px; }
+.btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--ink); }
+.btn-outline:hover { border-color: var(--green-light); color: var(--green-mid); }
+
+/* ── TABLE ── */
+.table-wrap { overflow-x: auto; border-radius: var(--radius-sm); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead tr { background: linear-gradient(90deg, var(--green-deep), var(--green-mid)); }
+thead th {
+  padding: 11px 12px; color: var(--white);
+  font-weight: 600; text-align: left; white-space: nowrap;
+  font-size: 12px; letter-spacing: .3px;
+}
+tbody tr { border-bottom: 1px solid #f0ebe0; transition: background .15s; }
+tbody tr:hover { background: var(--gold-pale); }
+tbody td { padding: 10px 12px; }
+.td-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ── BADGES ── */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 20px;
+  font-size: 11px; font-weight: 600;
+}
+.badge-thue-ngoai      { background: #fef3c7; color: #92400e; }
+.badge-thue-ngoai-xatan{ background: #ffe4cc; color: #7c2d00; }
+.badge-thue-ngoai-corau{ background: #d1fae5; color: #065f46; }
+.badge-thue-ngoai-khac { background: #e0e7ff; color: #3730a3; }
+.badge-nhan-vien       { background: #dcfce7; color: #166534; }
+.badge-thuc-tap        { background: #dbeafe; color: #1e40af; }
+.badge-quan-ly         { background: #f3e8ff; color: #6b21a8; }
+.badge-tu-do           { background: #fee2e2; color: #991b1b; }
+
+/* ── ATTENDANCE GRID ── */
+.att-grid { display: grid; gap: 1px; background: var(--border); border-radius: var(--radius-sm); overflow: visible; font-size: 12px; width: 100%; }
+.att-cell { background: var(--white); padding: 5px 2px; text-align: center; }
+.att-header { background: var(--green-deep); color: var(--white); font-weight: 700; padding: 7px 3px; text-align: center; font-size: 11px; }
+.att-name { background: var(--green-pale); font-weight: 600; color: var(--green-deep); text-align: left; padding: 6px 8px; font-size: 12px; display: flex; align-items: center; }
+.att-sunday { background: #fff7f0 !important; }
+.att-input {
+  width: 100%; border: none; text-align: center; font-size: 11px;
+  background: transparent; font-family: inherit; color: var(--ink);
+  padding: 2px 0;
+}
+.att-input:focus { outline: none; background: #fffbf0; }
+.att-total { background: var(--gold-pale); font-weight: 700; color: var(--green-deep); }
+.att-week-sep { background: #e8f5ec; }
+
+/* ── SALARY RESULT ── */
+.salary-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-radius: 8px; margin-bottom: 6px; }
+.salary-row:nth-child(odd) { background: var(--green-pale); }
+.salary-row .label { font-weight: 500; color: var(--green-deep); }
+.salary-row .val { font-weight: 700; color: var(--ink); }
+.salary-total { background: var(--green-mid) !important; }
+.salary-total .label { color: var(--white); font-size: 14px; font-weight: 700; }
+.salary-total .val { color: var(--gold-light); font-size: 16px; font-weight: 800; }
+
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.5);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 500; opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--white); border-radius: 16px; box-shadow: var(--shadow-lg);
+  width: 540px; max-width: 95vw; max-height: 90vh; overflow-y: auto;
+  transform: translateY(20px); transition: transform .2s;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-header {
+  padding: 20px 24px 16px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; background: var(--white); z-index: 1;
+}
+.modal-header h3 { font-size: 16px; font-weight: 700; color: var(--green-deep); }
+.modal-close { background: none; border: none; cursor: pointer; font-size: 20px; color: var(--muted); padding: 4px; }
+.modal-body { padding: 20px 24px; }
+.modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; }
+
+/* ── SECTION TITLE ── */
+.section-title { font-size: 20px; font-weight: 800; color: var(--green-deep); margin-bottom: 6px; }
+.section-sub { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+
+/* ── FILTER BAR ── */
+.filter-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.filter-bar .form-control { min-width: 160px; }
+
+/* ── WEEK SELECTOR ── */
+.week-nav { display: flex; align-items: center; gap: 10px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 6px 12px; }
+.week-nav button { background: none; border: none; cursor: pointer; color: var(--green-mid); font-size: 16px; padding: 2px 6px; }
+.week-label { font-weight: 700; color: var(--green-deep); font-size: 13px; white-space: nowrap; }
+
+/* ── SORTABLE TABLE HEADERS ── */
+.sortable-th {
+  cursor: pointer; user-select: none; white-space: nowrap;
+  transition: background .15s;
+}
+.sortable-th:hover { background: rgba(255,255,255,.15) !important; }
+.sort-icon { margin-left: 5px; opacity: .5; font-size: 10px; }
+.sortable-th.sort-asc .sort-icon::after { content: ' ▲'; opacity: 1; color: var(--gold-light); }
+.sortable-th.sort-desc .sort-icon::after { content: ' ▼'; opacity: 1; color: var(--gold-light); }
+.sortable-th:not(.sort-asc):not(.sort-desc) .sort-icon::after { content: ' ⇅'; }
+
+/* ── WEEK CUSTOM RANGE ── */
+.week-range-row { display: flex; align-items: center; gap: 10px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; flex-wrap: wrap; }
+.week-range-row label { font-size: 12px; font-weight: 600; color: var(--green-deep); white-space: nowrap; }
+.week-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--green-pale); border: 1px solid #b8ddc4; border-radius: 20px; padding: 4px 12px; font-size: 12px; font-weight: 600; color: var(--green-deep); }
+.week-tag button { background: none; border: none; cursor: pointer; color: var(--red); font-size: 14px; line-height: 1; padding: 0 2px; }
+
+/* ── EMPTY STATE ── */
+.empty-state { text-align: center; padding: 48px 24px; color: var(--muted); }
+.empty-state .icon { font-size: 48px; margin-bottom: 12px; }
+.empty-state p { font-size: 14px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .header { padding: 0 16px; }
+  .tabs-wrapper { padding: 0 16px; overflow-x: auto; }
+  .main { padding: 16px; }
+}
+
+/* ── PRINT ── */
+@media print {
+  .tabs-wrapper, .filter-bar, .btn, .modal-overlay { display: none !important; }
+  .tab-panel { display: block !important; }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.tab-panel.active { animation: fadeIn .25s ease; }
+
+/* extra utility */
+.divider { height: 1px; background: var(--border); margin: 18px 0; }
+.text-muted { color: var(--muted); }
+.text-gold { color: var(--gold); }
+.text-green { color: var(--green-mid); }
+.fw-700 { font-weight: 700; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.gap-8 { gap: 8px; }
+.flex { display: flex; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-brand">
+    <div class="header-logo"><img src="data:image/png;base64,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" alt="Logo VƯỜN MAI HỮU ĐỨC"></div>
+    <div class="header-title">
+      <h1>VƯỜN MAI HỮU ĐỨC</h1>
+      <p>HỆ THỐNG CHẤM CÔNG & TÍNH LƯƠNG</p>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div class="header-date" id="clockDisplay"></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button onclick="importBackupJSON()" class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3);font-size:11px" title="Nhập dữ liệu từ file backup JSON">📂 Nhập Backup</button>
+      <button onclick="exportBackupJSON()" class="btn btn-sm" style="background:rgba(200,151,42,0.85);color:#1a3a2a;border:none;font-size:11px;font-weight:700" title="Xuất toàn bộ dữ liệu ra file JSON để backup">💾 Xuất Backup</button>
+      <button onclick="resetCache()" class="btn btn-sm" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.2);font-size:10px" title="Xóa cache và reset">🔄 Reset</button>
+    </div>
+    <div class="header-badge">v2.0</div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrapper">
+  <button class="tab-btn active" onclick="switchTab('dashboard')" id="tab-dashboard">
+    <span class="tab-icon">📊</span> Tổng Quan
+  </button>
+  <button class="tab-btn" onclick="switchTab('nhansu')" id="tab-nhansu">
+    <span class="tab-icon">👥</span> Hồ Sơ Nhân Sự
+  </button>
+  <button class="tab-btn" onclick="switchTab('chamcong')" id="tab-chamcong">
+    <span class="tab-icon">📅</span> Chấm Công
+  </button>
+  <button class="tab-btn" onclick="switchTab('luong-tuan')" id="tab-luong-tuan">
+    <span class="tab-icon">📋</span> Lương Theo Tuần
+  </button>
+  <button class="tab-btn" onclick="switchTab('luong-thang')" id="tab-luong-thang">
+    <span class="tab-icon">💰</span> Lương Theo Tháng
+  </button>
+  <button class="tab-btn" onclick="switchTab('thuong')" id="tab-thuong">
+    <span class="tab-icon">🏆</span> Thưởng Chuyên Cần
+  </button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+<!-- ════════════════════ TAB: DASHBOARD ════════════════════ -->
+<div class="tab-panel active" id="panel-dashboard">
+  <div class="section-title">📊 Tổng Quan Hệ Thống</div>
+  <div class="section-sub">Thống kê nhanh và tình trạng hiện tại của VƯỜN MAI HỮU ĐỨC</div>
+
+  <div class="stats-row" id="statCards"></div>
+
+  <div class="grid-2" style="gap:20px">
+    <div class="card">
+      <div class="card-header">
+        <h2>📋 Cơ Cấu Nhân Sự</h2>
+      </div>
+      <div class="card-body" id="staffBreakdown"></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h2>💡 Bảng Đơn Giá Công</h2>
+      </div>
+      <div class="card-body">
+        <table>
+          <thead><tr><th>Nhóm Thuê Ngoài</th><th>Loại Công</th><th style="text-align:right">Đơn Giá</th><th>Thanh Toán</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge badge-thue-ngoai">🔨 Công/Xịt Thuốc</span></td><td>Công Thường</td><td class="td-num">50,000 đ/giờ</td><td style="font-size:11px;color:var(--muted)">Theo tuần</td></tr>
+            <tr><td><span class="badge badge-thue-ngoai">🔨 Công/Xịt Thuốc</span></td><td>Xịt Thuốc</td><td class="td-num">63,000 đ/giờ</td><td style="font-size:11px;color:var(--muted)">Theo tuần</td></tr>
+            <tr style="background:var(--gold-pale)"><td><span class="badge badge-thue-ngoai-xatan">🌿 Xả Tàn</span></td><td>Công Xả Tàn</td><td class="td-num">50,000 đ/giờ</td><td style="font-size:11px;color:var(--muted)">Theo tuần</td></tr>
+            <tr style="background:#d1fae533"><td><span class="badge badge-thue-ngoai-corau">✂️ Làm Cỏ/Râu</span></td><td>Làm Cỏ / Cắt Râu</td><td class="td-num">44,000 đ/giờ</td><td style="font-size:11px;color:var(--muted)">Theo tuần</td></tr>
+            <tr><td><span class="badge badge-thue-ngoai-khac">🔧 Công Khác</span></td><td>Tùy công việc</td><td class="td-num">Nhập tay</td><td style="font-size:11px;color:var(--muted)">Theo tuần</td></tr>
+            <tr style="border-top:2px solid var(--border)"><td><span class="badge badge-nhan-vien">Nhân Viên CT</span></td><td>Giờ Thường</td><td class="td-num">43,000 đ/giờ</td><td style="font-size:11px;color:var(--muted)">Theo tháng</td></tr>
+            <tr><td><span class="badge badge-thuc-tap">Thực Tập</span></td><td>Giờ Thường</td><td class="td-num">37,500 đ/giờ</td><td style="font-size:11px;color:var(--muted)">Theo tháng</td></tr>
+            <tr><td><span class="badge badge-quan-ly">Quản Lý (≥15 ngày)</span></td><td>Ngày Công</td><td class="td-num">200,000 đ/ngày + 7tr</td><td style="font-size:11px;color:var(--muted)">Theo tháng</td></tr>
+            <tr><td><span class="badge badge-tu-do">Tự Do</span></td><td>Sản Lượng</td><td class="td-num">Nhập tay</td><td style="font-size:11px;color:var(--muted)">Theo tháng</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ TAB: HỒ SƠ NHÂN SỰ ════════════════════ -->
+<div class="tab-panel" id="panel-nhansu">
+  <div class="flex items-center justify-between" style="margin-bottom:6px">
+    <div>
+      <div class="section-title">👥 Hồ Sơ Nhân Sự</div>
+      <div class="section-sub">Quản lý danh sách nhân viên và thông tin cá nhân</div>
+    </div>
+    <button class="btn btn-primary" onclick="openModal('add')">➕ Thêm Nhân Viên</button>
+  </div>
+
+  <div class="filter-bar">
+    <input class="form-control" id="searchNV" placeholder="🔍 Tìm tên, mã NV..." oninput="renderNhanSuTable()" style="max-width:240px">
+    <select class="form-control" id="filterLoai" onchange="renderNhanSuTable()">
+      <option value="">Tất cả loại</option>
+      <optgroup label="── Thuê Ngoài ──">
+        <option value="thue_ngoai">Thuê Ngoài – Công Thường/Xịt Thuốc</option>
+        <option value="thue_ngoai_xatan">Thuê Ngoài – Xả Tàn</option>
+        <option value="thue_ngoai_corau">Thuê Ngoài – Làm Cỏ/Râu</option>
+        <option value="thue_ngoai_khac">Thuê Ngoài – Công Khác</option>
+      </optgroup>
+      <optgroup label="── Nội Bộ ──">
+        <option value="nhan_vien">Nhân Viên CT</option>
+        <option value="thuc_tap">Thực Tập Sinh</option>
+        <option value="quan_ly">Quản Lý</option>
+        <option value="tu_do">Tự Do</option>
+      </optgroup>
+    </select>
+    <select class="form-control" id="filterTrangThai" onchange="renderNhanSuTable()">
+      <option value="">Tất cả</option>
+      <option value="active">Đang làm</option>
+      <option value="inactive">Nghỉ việc</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="sortable-th" onclick="sortNhanSu('id')" id="th-id">Mã NV<span class="sort-icon"></span></th>
+            <th class="sortable-th" onclick="sortNhanSu('ten')" id="th-ten">Họ &amp; Tên<span class="sort-icon"></span></th>
+            <th class="sortable-th" onclick="sortNhanSu('loai')" id="th-loai">Loại NV<span class="sort-icon"></span></th>
+            <th>SĐT</th>
+            <th class="sortable-th" onclick="sortNhanSu('ngayBD')" id="th-ngayBD">Ngày Bắt Đầu<span class="sort-icon"></span></th>
+            <th class="sortable-th" onclick="sortNhanSu('trangThai')" id="th-trangThai">Trạng Thái<span class="sort-icon"></span></th>
+            <th>Ghi Chú</th><th>Thao Tác</th>
+          </tr>
+        </thead>
+        <tbody id="nhansuBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ TAB: CHẤM CÔNG ════════════════════ -->
+<div class="tab-panel" id="panel-chamcong">
+  <div class="section-title">📅 Chấm Công</div>
+  <div class="section-sub">Nhập giờ công cho từng nhân viên theo tháng</div>
+
+  <div class="filter-bar">
+    <div>
+      <label class="form-label" style="margin-bottom:4px;display:block">Chọn Tháng</label>
+      <div style="display:flex;gap:6px;align-items:center">
+        <input type="month" class="form-control" id="ccThang" onchange="renderChamCong()">
+        <button class="btn btn-outline btn-sm" onclick="setThisMonthCC()" title="Chuyển về tháng hiện tại" style="white-space:nowrap">📅 Tháng này</button>
+      </div>
+    </div>
+    <div>
+      <label class="form-label" style="margin-bottom:4px;display:block">Loại Nhân Viên</label>
+      <select class="form-control" id="ccLoai" onchange="renderChamCong()">
+        <option value="">Tất cả</option>
+        <optgroup label="── Thuê Ngoài ──">
+          <option value="thue_ngoai">Thuê Ngoài – Công Thường/Xịt</option>
+          <option value="thue_ngoai_xatan">Thuê Ngoài – Xả Tàn</option>
+          <option value="thue_ngoai_corau">Thuê Ngoài – Làm Cỏ/Râu</option>
+          <option value="thue_ngoai_khac">Thuê Ngoài – Công Khác</option>
+        </optgroup>
+        <optgroup label="── Nội Bộ ──">
+          <option value="nhan_vien">Nhân Viên CT</option>
+          <option value="thuc_tap">Thực Tập Sinh</option>
+          <option value="quan_ly">Quản Lý</option>
+          <option value="tu_do">Tự Do</option>
+        </optgroup>
+      </select>
+    </div>
+    <div style="align-self:flex-end;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-gold" onclick="saveChamCong()">💾 Lưu Công</button>
+      <button class="btn btn-outline" onclick="exportChamCong()" style="color:var(--green-mid);border-color:var(--green-mid)">📊 Xuất Excel</button>
+      <button class="btn btn-gold" onclick="printSection('chamcong')" style="background:#7c6514">🖨️ In Bảng Công</button>
+    </div>
+  </div>
+
+  <div class="card" style="overflow-x:auto; overflow-y:visible">
+    <div id="chamcongContainer">
+      <div class="empty-state">
+        <div class="icon">📅</div>
+        <p>Chọn tháng để bắt đầu chấm công</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ TAB: LƯƠNG TUẦN ════════════════════ -->
+<div class="tab-panel" id="panel-luong-tuan">
+  <div class="section-title">📋 Bảng Lương Theo Tuần</div>
+  <div class="section-sub">Dành cho nhân viên Thuê Ngoài — tự chọn khoảng ngày từng tuần</div>
+
+  <div class="card" style="margin-bottom:18px">
+    <div class="card-header"><h2>📆 Thiết Lập Các Tuần Cần Tính</h2></div>
+    <div class="card-body">
+      <div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <div>
+          <label class="form-label" style="margin-bottom:4px;display:block">Tháng Tham Chiếu</label>
+          <input type="month" class="form-control" id="ltThang" onchange="onLtThangChange()">
+        </div>
+        <div>
+          <label class="form-label" style="margin-bottom:4px;display:block">Từ Ngày</label>
+          <input type="date" class="form-control" id="ltTuNgay" style="min-width:150px">
+        </div>
+        <div>
+          <label class="form-label" style="margin-bottom:4px;display:block">Đến Ngày</label>
+          <input type="date" class="form-control" id="ltDenNgay" style="min-width:150px">
+        </div>
+        <div>
+          <label class="form-label" style="margin-bottom:4px;display:block">Tên Tuần (VD: Tuần 1)</label>
+          <input type="text" class="form-control" id="ltTenTuan" placeholder="Tuần 1" style="min-width:120px">
+        </div>
+        <button class="btn btn-primary" onclick="addWeekRange()" style="height:38px">➕ Thêm Tuần</button>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px">📌 Các tuần đã thêm:</div>
+      <div id="weekRangeList" style="display:flex;flex-wrap:wrap;gap:8px;min-height:36px;align-items:center">
+        <span style="font-size:12px;color:var(--muted)" id="weekRangeHint">Chưa có tuần nào. Hãy thêm bằng cách chọn ngày bên trên.</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:16px;display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn btn-primary" onclick="renderLuongTuan()">🔄 Tính Lương Tất Cả Tuần</button>
+    <button class="btn btn-gold" onclick="printSection('luong-tuan')">🖨️ In Bảng Lương</button>
+    <button class="btn btn-outline" onclick="exportLuongTuanExcel()" style="color:var(--green-mid);border-color:var(--green-mid)">📊 Xuất Excel</button>
+    <button class="btn btn-outline btn-sm" onclick="clearAllWeeks()" style="margin-left:auto;color:var(--red);border-color:var(--red)">🗑️ Xóa Tất Cả Tuần</button>
+  </div>
+
+  <div id="luongTuanContainer">
+    <div class="empty-state"><div class="icon">📋</div><p>Thêm tuần và nhấn Tính Lương</p></div>
+  </div>
+</div>
+
+<!-- ════════════════════ TAB: LƯƠNG THÁNG ════════════════════ -->
+<div class="tab-panel" id="panel-luong-thang">
+  <div class="section-title">💰 Bảng Lương Theo Tháng</div>
+  <div class="section-sub">Dành cho Nhân Viên CT, Thực Tập, Quản Lý và Tự Do</div>
+
+  <div class="filter-bar">
+    <div>
+      <label class="form-label" style="margin-bottom:4px;display:block">Chọn Tháng</label>
+      <input type="month" class="form-control" id="lttThang" onchange="renderLuongThang()">
+    </div>
+    <div style="align-self:flex-end;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="renderLuongThang()">🔄 Tính Lương</button>
+      <button class="btn btn-gold" onclick="printSection('luong-thang')">🖨️ In Bảng Lương</button>
+      <button class="btn btn-outline" onclick="exportLuongThangExcel()" style="color:var(--green-mid);border-color:var(--green-mid)">📊 Xuất Excel</button>
+    </div>
+  </div>
+
+  <div id="luongThangContainer">
+    <div class="empty-state"><div class="icon">💰</div><p>Chọn tháng để tính lương</p></div>
+  </div>
+</div>
+
+<!-- ════════════════════ TAB: THƯỞNG CHUYÊN CẦN ════════════════════ -->
+<div class="tab-panel" id="panel-thuong">
+  <div class="section-title">🏆 Thưởng Chuyên Cần Hàng Tháng</div>
+  <div class="section-sub">Áp dụng cho tất cả nhân viên – Xếp loại tự động theo ngày công</div>
+
+  <!-- Bảng quy tắc xếp loại -->
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px">
+    <div style="flex:1;min-width:160px;background:linear-gradient(135deg,#c8972a,#f0c040);border-radius:12px;padding:14px 16px;color:#1a3a2a;text-align:center">
+      <div style="font-size:22px;font-weight:900;letter-spacing:1px">Loại S</div>
+      <div style="font-size:18px;font-weight:800;margin:4px 0">1,500,000 đ</div>
+      <div style="font-size:11px;opacity:.85">⭐ Nhân viên xuất sắc<br>(do quản lý chỉ định)</div>
+    </div>
+    <div style="flex:1;min-width:160px;background:linear-gradient(135deg,#166534,#22c55e);border-radius:12px;padding:14px 16px;color:#fff;text-align:center">
+      <div style="font-size:22px;font-weight:900;letter-spacing:1px">Loại A</div>
+      <div style="font-size:18px;font-weight:800;margin:4px 0">500,000 đ</div>
+      <div style="font-size:11px;opacity:.85">✅ Đủ 25 ngày công/tháng</div>
+    </div>
+    <div style="flex:1;min-width:160px;background:linear-gradient(135deg,#3b82f6,#60a5fa);border-radius:12px;padding:14px 16px;color:#fff;text-align:center">
+      <div style="font-size:22px;font-weight:900;letter-spacing:1px">Loại B</div>
+      <div style="font-size:18px;font-weight:800;margin:4px 0">300,000 đ</div>
+      <div style="font-size:11px;opacity:.85">📋 Dưới 25 ngày công/tháng</div>
+    </div>
+    <div style="flex:1;min-width:160px;background:#f1f5f9;border-radius:12px;padding:14px 16px;color:#64748b;text-align:center;border:2px dashed #cbd5e1">
+      <div style="font-size:22px;font-weight:900;letter-spacing:1px">—</div>
+      <div style="font-size:18px;font-weight:800;margin:4px 0">0 đ</div>
+      <div style="font-size:11px">❌ Không có ngày công<br>hoặc bỏ trống</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:18px">
+    <div class="card-header"><h2>⚙️ Thiết Lập Thưởng</h2></div>
+    <div class="card-body">
+      <div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+        <div>
+          <label class="form-label" style="margin-bottom:4px;display:block">Tháng Tính Thưởng</label>
+          <input type="month" class="form-control" id="thuongThang" onchange="onThuongThangChange()">
+        </div>
+        <button class="btn btn-primary" onclick="autoXepLoaiThuong()" style="height:38px">
+          🤖 Tự Động Xếp Loại Theo Ngày Công
+        </button>
+        <button class="btn btn-outline" onclick="resetThuong()" style="height:38px;color:var(--red);border-color:var(--red)">
+          🗑️ Xóa Thưởng Tháng Này
+        </button>
+      </div>
+      <div style="font-size:12px;color:var(--muted);background:#f8fdf8;border-radius:8px;padding:8px 12px;border-left:3px solid var(--green-mid)">
+        💡 <b>Tự Động Xếp Loại</b> sẽ đọc ngày công từ Tab Chấm Công và tự xếp Loại A / Loại B. 
+        Bạn có thể đổi thủ công thành Loại S cho nhân viên xuất sắc bằng cách chọn trong cột Xếp Loại.
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:16px;display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn btn-primary" onclick="renderThuong()">🔄 Cập Nhật Bảng Thưởng</button>
+    <button class="btn btn-gold" onclick="printSection('thuong')">🖨️ In Bảng Thưởng</button>
+    <button class="btn btn-outline" onclick="exportThuongExcel()" style="color:var(--green-mid);border-color:var(--green-mid)">📊 Xuất Excel</button>
+  </div>
+
+  <div id="thuongContainer">
+    <div class="empty-state"><div class="icon">🏆</div><p>Chọn tháng và nhấn Cập Nhật để hiển thị bảng thưởng</p></div>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<!-- ════════════════════ MODAL NHÂN VIÊN ════════════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Thêm Nhân Viên</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Mã Nhân Viên <span style="color:var(--red)">*</span></label>
+          <input class="form-control" id="nvMa" placeholder="VD: NV001">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Họ và Tên <span style="color:var(--red)">*</span></label>
+          <input class="form-control" id="nvTen" placeholder="Nguyễn Văn A">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Loại Nhân Viên <span style="color:var(--red)">*</span></label>
+          <select class="form-control" id="nvLoai" onchange="toggleLoaiFields()">
+            <option value="">-- Chọn loại --</option>
+            <optgroup label="── Thuê Ngoài ──">
+              <option value="thue_ngoai">Thuê Ngoài – Công Thường/Xịt Thuốc</option>
+              <option value="thue_ngoai_xatan">Thuê Ngoài – Xả Tàn</option>
+              <option value="thue_ngoai_corau">Thuê Ngoài – Làm Cỏ/Râu</option>
+              <option value="thue_ngoai_khac">Thuê Ngoài – Công Khác</option>
+            </optgroup>
+            <optgroup label="── Nội Bộ ──">
+              <option value="nhan_vien">Nhân Viên CT</option>
+              <option value="thuc_tap">Thực Tập Sinh</option>
+              <option value="quan_ly">Quản Lý</option>
+              <option value="tu_do">Tự Do</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Số Điện Thoại</label>
+          <input class="form-control" id="nvSdt" placeholder="0901234567">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Ngày Bắt Đầu</label>
+          <input type="date" class="form-control" id="nvNgayBD">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Trạng Thái</label>
+          <select class="form-control" id="nvTrangThai">
+            <option value="active">Đang làm việc</option>
+            <option value="inactive">Nghỉ việc</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:14px">
+        <label class="form-label">Ghi Chú</label>
+        <input class="form-control" id="nvGhiChu" placeholder="Ghi chú thêm (nếu có)...">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal()">Hủy</button>
+      <button class="btn btn-primary" onclick="saveNhanVien()">💾 Lưu</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ SCRIPT ════════════════════ -->
+<script>
+// ── DATA STORE ──────────────────────────────────────────────────────────────
+const DATA_VERSION = 'v3_real_staff'; // thay đổi version → tự reset nhân viên về đúng danh sách
+let nhanVienList = JSON.parse(localStorage.getItem('vm_nhanvien') || '[]');
+let chamCongData = JSON.parse(localStorage.getItem('vm_chamcong') || '{}');
+let editingId = null;
+
+// Nếu version khác → reset danh sách nhân viên (giữ nguyên dữ liệu chấm công)
+const savedVersion = localStorage.getItem('vm_version');
+if (savedVersion !== DATA_VERSION) {
+  nhanVienList = [];
+  localStorage.removeItem('vm_nhanvien');
+  localStorage.setItem('vm_version', DATA_VERSION);
+}
+
+// Default sample data
+if (nhanVienList.length === 0) {
+  nhanVienList = [
+    // ── Nội Bộ ──
+    { id: 'NV001', ten: 'Hà Văn Linh',        loai: 'quan_ly',           sdt: '', ngayBD: '', trangThai: 'active', ghiChu: 'Quản Lý' },
+    { id: 'NV002', ten: 'Nguyễn Châu Linh',   loai: 'tu_do',             sdt: '', ngayBD: '', trangThai: 'active', ghiChu: 'Tự Do' },
+    { id: 'NV003', ten: 'Bác',                 loai: 'nhan_vien',         sdt: '', ngayBD: '', trangThai: 'active', ghiChu: 'Nhân viên CT' },
+    { id: 'NV004', ten: 'Thái',                loai: 'thuc_tap',          sdt: '', ngayBD: '', trangThai: 'active', ghiChu: 'Thực tập' },
+    // ── Thuê Ngoài – Công Thường / Xịt ──
+    { id: 'TN001', ten: 'Chú Năm',             loai: 'thue_ngoai',        sdt: '', ngayBD: '', trangThai: 'active', ghiChu: 'Công thường/Xịt' },
+    { id: 'TN002', ten: 'A. Cảnh',             loai: 'thue_ngoai',        sdt: '', ngayBD: '', trangThai: 'active', ghiChu: 'Công thường/Xịt' },
+    { id: 'TN003', ten: 'A. Ba',               loai: 'thue_ngoai',        sdt: '', ngayBD: '', trangThai: 'active', ghiChu: 'Công thường/Xịt' },
+    { id: 'TN004', ten: 'A. Giàu',             loai: 'thue_ngoai',        sdt: '', ngayBD: '', trangThai: 'active', ghiChu: 'Công thường/Xịt' },
+    // ── Thuê Ngoài – Làm Cỏ / Râu ──
+    { id: 'CR001', ten: 'Dì Út',               loai: 'thue_ngoai_corau',  sdt: '', ngayBD: '', trangThai: 'active', ghiChu: 'Làm Cỏ/Râu' },
+    { id: 'CR002', ten: 'Dì 5',                loai: 'thue_ngoai_corau',  sdt: '', ngayBD: '', trangThai: 'active', ghiChu: 'Làm Cỏ/Râu' },
+    { id: 'CR003', ten: 'Bà 5',                loai: 'thue_ngoai_corau',  sdt: '', ngayBD: '', trangThai: 'active', ghiChu: 'Làm Cỏ/Râu' },
+    // ── Thuê Ngoài – Xả Tàn ──
+    { id: 'XT001', ten: 'Thảo',                loai: 'thue_ngoai_xatan',  sdt: '', ngayBD: '', trangThai: 'active', ghiChu: 'Xả Tàn' },
+    { id: 'XT002', ten: 'C. Hận',              loai: 'thue_ngoai_xatan',  sdt: '', ngayBD: '', trangThai: 'active', ghiChu: 'Xả Tàn' },
+    { id: 'XT003', ten: 'Chú 5 Đẹp',          loai: 'thue_ngoai_xatan',  sdt: '', ngayBD: '', trangThai: 'active', ghiChu: 'Xả Tàn' },
+  ];
+  saveData();
+}
+
+function saveData() {
+  localStorage.setItem('vm_nhanvien', JSON.stringify(nhanVienList));
+  localStorage.setItem('vm_chamcong', JSON.stringify(chamCongData));
+}
+
+// ── UTILITIES ───────────────────────────────────────────────────────────────
+const fmt = n => new Intl.NumberFormat('vi-VN').format(Math.round(n || 0));
+
+function getDaysInMonth(ym) {
+  // ym = "YYYY-MM", ví dụ "2025-04"
+  // Tách bằng split để tránh parse timezone
+  const parts = ym.split('-');
+  const y = parseInt(parts[0], 10);
+  const m = parseInt(parts[1], 10); // 1-12
+  // new Date(y, m, 0) = ngày cuối tháng m (tháng tính từ 0, nên m chính là tháng m+1 - 1 ngày)
+  // Ví dụ: new Date(2025, 4, 0) = ngày 0 của tháng 5 = 30/4 ✓
+  const d = new Date(y, m, 0).getDate();
+  return d;
+}
+
+function getDayOfWeek(ym, d) {
+  const [y, m] = ym.split('-').map(Number);
+  return new Date(y, m - 1, d).getDay(); // 0=Sun
+}
+
+function getWeekNumber(ym, d) {
+  const dayOfWeek = getDayOfWeek(ym, d);
+  const daysSinceMonday = (dayOfWeek + 6) % 7;
+  const [y, m] = ym.split('-').map(Number);
+  const firstDay = new Date(y, m - 1, 1).getDay();
+  const adjustedFirst = (firstDay + 6) % 7;
+  return Math.floor((d - 1 + adjustedFirst) / 7) + 1;
+}
+
+function getWeeksInMonth(ym) {
+  const days = getDaysInMonth(ym);
+  const weeks = {};
+  for (let d = 1; d <= days; d++) {
+    const wk = getWeekNumber(ym, d);
+    if (!weeks[wk]) weeks[wk] = [];
+    weeks[wk].push(d);
+  }
+  return weeks;
+}
+
+function countWorkDaysInMonth(ym) {
+  // tất cả các ngày trong tháng đều tính (không nghỉ Chủ Nhật)
+  return getDaysInMonth(ym);
+}
+
+function loaiBadge(loai) {
+  const map = {
+    thue_ngoai:        '<span class="badge badge-thue-ngoai">🔨 Thuê Ngoài – Công/Xịt</span>',
+    thue_ngoai_xatan:  '<span class="badge badge-thue-ngoai-xatan">🌿 Thuê Ngoài – Xả Tàn</span>',
+    thue_ngoai_corau:  '<span class="badge badge-thue-ngoai-corau">✂️ Thuê Ngoài – Làm Cỏ/Râu</span>',
+    thue_ngoai_khac:   '<span class="badge badge-thue-ngoai-khac">🔧 Thuê Ngoài – Công Khác</span>',
+    nhan_vien:         '<span class="badge badge-nhan-vien">🏢 Nhân Viên CT</span>',
+    thuc_tap:          '<span class="badge badge-thuc-tap">🎓 Thực Tập Sinh</span>',
+    quan_ly:           '<span class="badge badge-quan-ly">👑 Quản Lý</span>',
+    tu_do:             '<span class="badge badge-tu-do">🔆 Tự Do</span>',
+  };
+  return map[loai] || `<span class="badge">${loai}</span>`;
+}
+
+// Badge rút gọn dùng trong bảng chấm công
+function loaiBadgeCompact(loai) {
+  const map = {
+    thue_ngoai:        '<span class="badge badge-thue-ngoai" style="font-size:9px;padding:2px 5px">🔨 Công/Xịt</span>',
+    thue_ngoai_xatan:  '<span class="badge badge-thue-ngoai-xatan" style="font-size:9px;padding:2px 5px">🌿 Xả Tàn</span>',
+    thue_ngoai_corau:  '<span class="badge badge-thue-ngoai-corau" style="font-size:9px;padding:2px 5px">✂️ Cỏ/Râu</span>',
+    thue_ngoai_khac:   '<span class="badge badge-thue-ngoai-khac" style="font-size:9px;padding:2px 5px">🔧 Khác</span>',
+    nhan_vien:         '<span class="badge badge-nhan-vien" style="font-size:9px;padding:2px 5px">🏢 NV CT</span>',
+    thuc_tap:          '<span class="badge badge-thuc-tap" style="font-size:9px;padding:2px 5px">🎓 TT</span>',
+    quan_ly:           '<span class="badge badge-quan-ly" style="font-size:9px;padding:2px 5px">👑 QL</span>',
+    tu_do:             '<span class="badge badge-tu-do" style="font-size:9px;padding:2px 5px">🔆 TD</span>',
+  };
+  return map[loai] || `<span class="badge" style="font-size:9px">${loai}</span>`;
+}
+
+// Helper: kiểm tra có phải nhóm thuê ngoài không
+function isThuengoaiGroup(loai) {
+  return ['thue_ngoai','thue_ngoai_xatan','thue_ngoai_corau','thue_ngoai_khac'].includes(loai);
+}
+
+// Đơn giá theo loại
+const DONGIA = {
+  thue_ngoai:       { thuong: 50000, xit: 63000 },
+  thue_ngoai_xatan: { thuong: 50000 },
+  thue_ngoai_corau: { thuong: 44000 },
+  thue_ngoai_khac:  { thuong: 0 }, // nhập tay lương tuần
+};
+
+function trangThaiBadge(tt) {
+  return tt === 'active'
+    ? '<span class="badge" style="background:#dcfce7;color:#166534">● Đang làm</span>'
+    : '<span class="badge" style="background:#fee2e2;color:#991b1b">● Nghỉ việc</span>';
+}
+
+// ── CLOCK ────────────────────────────────────────────────────────────────────
+function updateClock() {
+  const now = new Date();
+  const days = ['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+  document.getElementById('clockDisplay').innerHTML =
+    `${days[now.getDay()]}, ${now.toLocaleDateString('vi-VN')}<br>${now.toLocaleTimeString('vi-VN')}`;
+}
+updateClock(); setInterval(updateClock, 1000);
+
+// ── INIT MONTH ───────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  const now = new Date();
+  const ym = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  ['ccThang','ltThang','lttThang','thuongThang'].forEach(id => {
+    if (document.getElementById(id)) document.getElementById(id).value = ym;
+  });
+  onLtThangChange();
+  renderDashboard();
+  renderNhanSuTable();
+  renderChamCong(); // tự render tháng hiện tại khi load
+});
+
+function setThisMonthCC() {
+  const now = new Date();
+  const ym = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  document.getElementById('ccThang').value = ym;
+  renderChamCong();
+}
+
+// Tự điều chỉnh kích thước bảng khi resize cửa sổ
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    const ccThang = document.getElementById('ccThang');
+    if (ccThang && ccThang.value) renderChamCong();
+  }, 200);
+});
+
+function resetCache() {
+  if (!confirm('⚠️ Xóa toàn bộ dữ liệu đã lưu (nhân viên + chấm công) và tải lại mặc định?\n\nThao tác này không thể hoàn tác!')) return;
+  localStorage.clear();
+  location.reload();
+}
+
+// ── TAB SWITCH ───────────────────────────────────────────────────────────────
+function switchTab(tab) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+
+// ── DASHBOARD ────────────────────────────────────────────────────────────────
+function renderDashboard() {
+  const active = nhanVienList.filter(n => n.trangThai === 'active');
+  const byLoai = {};
+  active.forEach(n => { byLoai[n.loai] = (byLoai[n.loai] || 0) + 1; });
+
+  document.getElementById('statCards').innerHTML = `
+    <div class="stat-card gold">
+      <div class="stat-label">Tổng Nhân Viên</div>
+      <div class="stat-value">${nhanVienList.length}</div>
+      <div class="stat-sub">${active.length} đang làm việc</div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-label">Thuê Ngoài (tất cả)</div>
+      <div class="stat-value">${(byLoai.thue_ngoai||0)+(byLoai.thue_ngoai_xatan||0)+(byLoai.thue_ngoai_corau||0)+(byLoai.thue_ngoai_khac||0)}</div>
+      <div class="stat-sub">Trả lương theo tuần</div>
+    </div>
+    <div class="stat-card blue">
+      <div class="stat-label">Nhân Viên CT</div>
+      <div class="stat-value">${(byLoai.nhan_vien || 0) + (byLoai.thuc_tap || 0) + (byLoai.quan_ly || 0)}</div>
+      <div class="stat-sub">Trả lương theo tháng</div>
+    </div>
+    <div class="stat-card red">
+      <div class="stat-label">Tự Do</div>
+      <div class="stat-value">${byLoai.tu_do || 0}</div>
+      <div class="stat-sub">Theo sản lượng</div>
+    </div>
+  `;
+
+  const breakdown = [
+    { label: '👑 Quản Lý', count: byLoai.quan_ly || 0, badge: 'badge-quan-ly' },
+    { label: '🏢 Nhân Viên CT', count: byLoai.nhan_vien || 0, badge: 'badge-nhan-vien' },
+    { label: '🔨 Thuê Ngoài – Công/Xịt', count: byLoai.thue_ngoai || 0, badge: 'badge-thue-ngoai' },
+    { label: '🌿 Thuê Ngoài – Xả Tàn', count: byLoai.thue_ngoai_xatan || 0, badge: 'badge-thue-ngoai-xatan' },
+    { label: '✂️ Thuê Ngoài – Làm Cỏ/Râu', count: byLoai.thue_ngoai_corau || 0, badge: 'badge-thue-ngoai-corau' },
+    { label: '🔧 Thuê Ngoài – Công Khác', count: byLoai.thue_ngoai_khac || 0, badge: 'badge-thue-ngoai-khac' },
+    { label: '🎓 Thực Tập Sinh', count: byLoai.thuc_tap || 0, badge: 'badge-thuc-tap' },
+    { label: '🔆 Tự Do', count: byLoai.tu_do || 0, badge: 'badge-tu-do' },
+  ];
+
+  document.getElementById('staffBreakdown').innerHTML = breakdown.map(b => `
+    <div class="flex items-center justify-between" style="padding:10px 0;border-bottom:1px solid var(--border)">
+      <span>${b.label}</span>
+      <span class="badge ${b.badge}">${b.count} người</span>
+    </div>
+  `).join('');
+}
+
+// ── NHÂN SỰ TABLE ─────────────────────────────────────────────────────────────
+function renderNhanSuTable() {
+  const search = (document.getElementById('searchNV').value || '').toLowerCase();
+  const loai = document.getElementById('filterLoai').value;
+  const tt = document.getElementById('filterTrangThai').value;
+
+  let list = nhanVienList.filter(n => {
+    const matchSearch = !search || n.id.toLowerCase().includes(search) || n.ten.toLowerCase().includes(search);
+    const matchLoai = !loai || n.loai === loai;
+    const matchTT = !tt || n.trangThai === tt;
+    return matchSearch && matchLoai && matchTT;
+  });
+
+  // Apply sort
+  if (sortCol) {
+    list = [...list].sort((a, b) => {
+      let va = (a[sortCol] || '').toString().toLowerCase();
+      let vb = (b[sortCol] || '').toString().toLowerCase();
+      if (va < vb) return -1 * sortDir;
+      if (va > vb) return 1 * sortDir;
+      return 0;
+    });
+  }
+
+  const tbody = document.getElementById('nhansuBody');
+  if (list.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="icon">👤</div><p>Không tìm thấy nhân viên</p></div></td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = list.map(n => `
+    <tr>
+      <td><code style="background:var(--green-pale);padding:2px 7px;border-radius:4px;font-size:11px;color:var(--green-deep)">${n.id}</code></td>
+      <td><b>${n.ten}</b></td>
+      <td>${loaiBadge(n.loai)}</td>
+      <td>${n.sdt || '—'}</td>
+      <td>${n.ngayBD ? new Date(n.ngayBD).toLocaleDateString('vi-VN') : '—'}</td>
+      <td>${trangThaiBadge(n.trangThai)}</td>
+      <td class="text-muted">${n.ghiChu || '—'}</td>
+      <td>
+        <button class="btn btn-sm btn-outline" onclick="openModal('edit','${n.id}')">✏️</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteNV('${n.id}')" style="margin-left:4px">🗑️</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+// ── MODAL ─────────────────────────────────────────────────────────────────────
+function openModal(mode, id) {
+  editingId = null;
+  const overlay = document.getElementById('modalOverlay');
+
+  if (mode === 'edit' && id) {
+    const nv = nhanVienList.find(n => n.id === id);
+    if (!nv) return;
+    editingId = id;
+    document.getElementById('modalTitle').textContent = '✏️ Sửa Nhân Viên';
+    document.getElementById('nvMa').value = nv.id;
+    document.getElementById('nvMa').disabled = true;
+    document.getElementById('nvTen').value = nv.ten;
+    document.getElementById('nvLoai').value = nv.loai;
+    document.getElementById('nvSdt').value = nv.sdt || '';
+    document.getElementById('nvNgayBD').value = nv.ngayBD || '';
+    document.getElementById('nvTrangThai').value = nv.trangThai;
+    document.getElementById('nvGhiChu').value = nv.ghiChu || '';
+  } else {
+    document.getElementById('modalTitle').textContent = '➕ Thêm Nhân Viên';
+    ['nvMa','nvTen','nvSdt','nvNgayBD','nvGhiChu'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('nvMa').disabled = false;
+    document.getElementById('nvLoai').value = '';
+    document.getElementById('nvTrangThai').value = 'active';
+  }
+  overlay.classList.add('open');
+}
+
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+function closeModalOutside(e) { if (e.target === document.getElementById('modalOverlay')) closeModal(); }
+function toggleLoaiFields() {}
+
+function saveNhanVien() {
+  const ma = document.getElementById('nvMa').value.trim();
+  const ten = document.getElementById('nvTen').value.trim();
+  const loai = document.getElementById('nvLoai').value;
+
+  if (!ma || !ten || !loai) { alert('Vui lòng điền đầy đủ Mã NV, Họ tên và Loại NV!'); return; }
+
+  if (!editingId && nhanVienList.find(n => n.id === ma)) {
+    alert('Mã nhân viên đã tồn tại!'); return;
+  }
+
+  const data = {
+    id: ma, ten,
+    loai,
+    sdt: document.getElementById('nvSdt').value.trim(),
+    ngayBD: document.getElementById('nvNgayBD').value,
+    trangThai: document.getElementById('nvTrangThai').value,
+    ghiChu: document.getElementById('nvGhiChu').value.trim(),
+  };
+
+  if (editingId) {
+    const idx = nhanVienList.findIndex(n => n.id === editingId);
+    nhanVienList[idx] = data;
+  } else {
+    nhanVienList.push(data);
+  }
+
+  saveData();
+  closeModal();
+  renderNhanSuTable();
+  renderDashboard();
+}
+
+function deleteNV(id) {
+  if (!confirm('Xác nhận xóa nhân viên này?')) return;
+  nhanVienList = nhanVienList.filter(n => n.id !== id);
+  saveData();
+  renderNhanSuTable();
+  renderDashboard();
+}
+
+// ── CHẤM CÔNG ─────────────────────────────────────────────────────────────────
+function getCCKey(ym, nvId, day, type) {
+  return `${ym}|${nvId}|${day}|${type}`;
+}
+
+function renderChamCong() {
+  const ym = document.getElementById('ccThang').value;
+  const filterLoai = document.getElementById('ccLoai').value;
+  if (!ym) return;
+
+  const days = getDaysInMonth(ym);
+  const [y, m] = ym.split('-');
+  const activeNV = nhanVienList.filter(n => n.trangThai === 'active' && (!filterLoai || n.loai === filterLoai));
+
+  if (activeNV.length === 0) {
+    document.getElementById('chamcongContainer').innerHTML = `<div class="empty-state"><div class="icon">👤</div><p>Không có nhân viên phù hợp</p></div>`;
+    return;
+  }
+
+  // Build day headers — không nghỉ Chủ Nhật, tất cả ngày đều có thể làm
+  const dayNames = ['CN','T2','T3','T4','T5','T6','T7'];
+  let headerRow = `<div class="att-header" style="grid-column:1">Loại NV</div>`;
+  headerRow += `<div class="att-header" style="grid-column:2">Họ & Tên</div>`;
+  for (let d = 1; d <= days; d++) {
+    const dow = getDayOfWeek(ym, d);
+    const isSun = dow === 0;
+    headerRow += `<div class="att-header${isSun?' att-sunday':''}" title="${dayNames[dow]} ${d}/${m}">${d}<br><span style="font-size:9px;opacity:.7">${dayNames[dow]}</span></div>`;
+  }
+  headerRow += `<div class="att-header">Tổng Giờ</div>`;
+  if (filterLoai === 'thue_ngoai' || !filterLoai) {
+    headerRow += `<div class="att-header" style="background:#1a5c2a">Giờ XT</div>`;
+  }
+  headerRow += `<div class="att-header" style="background:#7c6514">Ngày Công</div>`;
+
+  // Build rows — CN vẫn làm bình thường, chỉ highlight màu nhẹ để dễ nhìn
+  let rows = '';
+  activeNV.forEach(nv => {
+    rows += `<div class="att-name" style="justify-content:center">${loaiBadgeCompact(nv.loai)}</div>`;
+    rows += `<div class="att-name" style="font-size:11px">${nv.ten}</div>`;
+
+    let totalGio = 0, totalXit = 0, totalNgay = 0;
+
+    for (let d = 1; d <= days; d++) {
+      const dow = getDayOfWeek(ym, d);
+      const isSun = dow === 0;
+      const sunStyle = isSun ? ' att-sunday' : '';
+
+      if (nv.loai === 'quan_ly') {
+        // Quản lý: checkbox điểm danh — CN cũng được tích
+        const key = getCCKey(ym, nv.id, d, 'ngay');
+        const val = chamCongData[key] || '';
+        const checked = val === '1';
+        if (checked) totalNgay++;
+        rows += `<div class="att-cell${sunStyle}">
+          <input type="checkbox" ${checked?'checked':''}
+            onchange="setCCVal('${ym}','${nv.id}',${d},'ngay',this.checked?'1':'')"
+            style="cursor:pointer;accent-color:var(--green-mid)">
+        </div>`;
+      } else if (nv.loai === 'thue_ngoai') {
+        // Thuê ngoài: 2 dòng Thường + Xịt
+        const keyT = getCCKey(ym, nv.id, d, 'thuong');
+        const keyX = getCCKey(ym, nv.id, d, 'xit');
+        const valT = chamCongData[keyT] || '';
+        const valX = chamCongData[keyX] || '';
+        totalGio += parseFloat(valT) || 0;
+        totalXit += parseFloat(valX) || 0;
+        rows += `<div class="att-cell${sunStyle}" style="display:flex;flex-direction:column;gap:1px">
+          <input class="att-input" value="${valT}" placeholder="T" title="Giờ thường"
+            onchange="setCCVal('${ym}','${nv.id}',${d},'thuong',this.value)" style="border-bottom:1px solid #eee">
+          <input class="att-input" value="${valX}" placeholder="X" title="Giờ xịt thuốc"
+            onchange="setCCVal('${ym}','${nv.id}',${d},'xit',this.value)" style="color:var(--red)">
+        </div>`;
+      } else {
+        // nhan_vien / thuc_tap / tu_do: nhập giờ
+        const key = getCCKey(ym, nv.id, d, 'thuong');
+        const val = chamCongData[key] || '';
+        totalGio += parseFloat(val) || 0;
+        rows += `<div class="att-cell${sunStyle}">
+          <input class="att-input" value="${val}" placeholder="—"
+            onchange="setCCVal('${ym}','${nv.id}',${d},'thuong',this.value)">
+        </div>`;
+      }
+    }
+
+    rows += `<div class="att-cell att-total" style="font-weight:700;color:var(--green-deep)">${totalGio > 0 ? totalGio : '—'}</div>`;
+    if (filterLoai === 'thue_ngoai' || !filterLoai) {
+      rows += `<div class="att-cell att-total" style="color:var(--red);font-weight:700">${totalXit > 0 ? totalXit : '—'}</div>`;
+    }
+    rows += `<div class="att-cell att-total" style="color:var(--gold)">${nv.loai === 'quan_ly' ? totalNgay : '—'}</div>`;
+  });
+
+  // Dùng fr để bảng tự kéo dài đầy chiều ngang, không còn khoảng trống
+  const extraCols = 1 + (filterLoai === 'thue_ngoai' || !filterLoai ? 1 : 0) + 1; // TổngGiờ + (GiờXT) + NgàyCông
+
+  document.getElementById('chamcongContainer').innerHTML = `
+    <div style="padding:12px 8px;box-sizing:border-box">
+      <div style="margin-bottom:8px;font-size:12px;color:var(--muted);display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+        <span>💡 <b>T</b> = Giờ thường &nbsp;|&nbsp; <b>X</b> = Giờ xịt thuốc &nbsp;|&nbsp; ☑ Checkbox = Quản Lý điểm danh</span>
+        <span style="background:var(--green-pale);color:var(--green-deep);padding:2px 10px;border-radius:20px;font-weight:700;font-size:12px">
+          📅 Tháng ${m}/${y} — ${days} ngày
+        </span>
+      </div>
+      <div class="att-grid" style="grid-template-columns: 100px 140px repeat(${days},1fr) 56px ${filterLoai === 'thue_ngoai' || !filterLoai ? '56px' : ''} 56px">
+        ${headerRow}${rows}
+      </div>
+    </div>
+  `;
+}
+
+function setCCVal(ym, nvId, day, type, val) {
+  const key = getCCKey(ym, nvId, day, type);
+  if (val === '' || val === '0') delete chamCongData[key];
+  else chamCongData[key] = val;
+  // no full re-render, just save
+}
+
+function saveChamCong() {
+  saveData();
+  alert('✅ Đã lưu dữ liệu chấm công!');
+}
+
+function exportChamCong() {
+  const ym = document.getElementById('ccThang').value;
+  if (!ym) return alert('Chọn tháng trước!');
+  // Simple CSV export
+  const days = getDaysInMonth(ym);
+  let csv = 'Mã NV,Họ Tên,Loại NV';
+  for (let d = 1; d <= days; d++) csv += `,Ngày ${d}`;
+  csv += ',Tổng Giờ\n';
+
+  nhanVienList.filter(n => n.trangThai === 'active').forEach(nv => {
+    csv += `${nv.id},"${nv.ten}",${nv.loai}`;
+    let total = 0;
+    for (let d = 1; d <= days; d++) {
+      const key = getCCKey(ym, nv.id, d, 'thuong');
+      const v = parseFloat(chamCongData[key]) || 0;
+      csv += `,${v || ''}`;
+      total += v;
+    }
+    csv += `,${total}\n`;
+  });
+
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `ChamCong_${ym}.csv`;
+  a.click();
+}
+
+// ── SORT NHÂN SỰ ─────────────────────────────────────────────────────────────
+let sortCol = null, sortDir = 1;
+
+function sortNhanSu(col) {
+  if (sortCol === col) sortDir *= -1;
+  else { sortCol = col; sortDir = 1; }
+
+  // Update header icons
+  document.querySelectorAll('.sortable-th').forEach(th => {
+    th.classList.remove('sort-asc','sort-desc');
+  });
+  const thEl = document.getElementById('th-' + col);
+  if (thEl) thEl.classList.add(sortDir === 1 ? 'sort-asc' : 'sort-desc');
+
+  renderNhanSuTable();
+}
+
+// ── LƯƠNG TUẦN — CUSTOM WEEK RANGES ──────────────────────────────────────────
+let weekRanges = []; // [{label, from, to}]
+
+function onLtThangChange() {
+  const ym = document.getElementById('ltThang').value;
+  if (!ym) return;
+  const [y, m] = ym.split('-');
+  // Pre-fill from/to with first day of month
+  document.getElementById('ltTuNgay').value = `${y}-${m}-01`;
+  const lastDay = getDaysInMonth(ym);
+  document.getElementById('ltDenNgay').value = `${y}-${m}-${String(lastDay).padStart(2,'0')}`;
+  document.getElementById('ltTenTuan').value = `Tuần ${weekRanges.length + 1}`;
+}
+
+function addWeekRange() {
+  const from = document.getElementById('ltTuNgay').value;
+  const to = document.getElementById('ltDenNgay').value;
+  let label = document.getElementById('ltTenTuan').value.trim() || `Tuần ${weekRanges.length + 1}`;
+
+  if (!from || !to) { alert('Vui lòng chọn Từ Ngày và Đến Ngày!'); return; }
+  if (from > to) { alert('Từ Ngày phải nhỏ hơn hoặc bằng Đến Ngày!'); return; }
+
+  weekRanges.push({ label, from, to });
+  renderWeekRangeTags();
+
+  // Auto-advance for next week
+  const nextFrom = new Date(to);
+  nextFrom.setDate(nextFrom.getDate() + 1);
+  const nextTo = new Date(to);
+  nextTo.setDate(nextTo.getDate() + 7);
+  document.getElementById('ltTuNgay').value = nextFrom.toISOString().slice(0,10);
+  document.getElementById('ltDenNgay').value = nextTo.toISOString().slice(0,10);
+  document.getElementById('ltTenTuan').value = `Tuần ${weekRanges.length + 1}`;
+}
+
+function removeWeekRange(idx) {
+  weekRanges.splice(idx, 1);
+  renderWeekRangeTags();
+  document.getElementById('luongTuanContainer').innerHTML = `<div class="empty-state"><div class="icon">📋</div><p>Nhấn Tính Lương để cập nhật</p></div>`;
+}
+
+function clearAllWeeks() {
+  weekRanges = [];
+  renderWeekRangeTags();
+  document.getElementById('luongTuanContainer').innerHTML = `<div class="empty-state"><div class="icon">📋</div><p>Thêm tuần và nhấn Tính Lương</p></div>`;
+}
+
+function renderWeekRangeTags() {
+  const hint = document.getElementById('weekRangeHint');
+  const list = document.getElementById('weekRangeList');
+  if (weekRanges.length === 0) {
+    list.innerHTML = `<span style="font-size:12px;color:var(--muted)" id="weekRangeHint">Chưa có tuần nào. Hãy thêm bằng cách chọn ngày bên trên.</span>`;
+    return;
+  }
+  list.innerHTML = weekRanges.map((w, i) => {
+    const f = new Date(w.from + 'T00:00:00').toLocaleDateString('vi-VN');
+    const t = new Date(w.to + 'T00:00:00').toLocaleDateString('vi-VN');
+    return `<span class="week-tag">📅 ${w.label} <span style="font-weight:400;font-size:11px">(${f} – ${t})</span>
+      <button onclick="removeWeekRange(${i})" title="Xóa tuần này">✕</button></span>`;
+  }).join('');
+}
+
+function renderLuongTuan() {
+  if (weekRanges.length === 0) {
+    document.getElementById('luongTuanContainer').innerHTML = `<div class="empty-state"><div class="icon">📅</div><p>Vui lòng thêm ít nhất một tuần trước khi tính lương</p></div>`;
+    return;
+  }
+
+  const thuengoai = nhanVienList.filter(n => n.trangThai === 'active' && isThuengoaiGroup(n.loai));
+  if (thuengoai.length === 0) {
+    document.getElementById('luongTuanContainer').innerHTML = `<div class="empty-state"><div class="icon">👤</div><p>Không có nhân viên Thuê Ngoài đang hoạt động</p></div>`;
+    return;
+  }
+
+  // Helper tính lương một nhân viên trong một ngày
+  function tinhLuongNgay(nv, dym, d) {
+    if (nv.loai === 'thue_ngoai') {
+      const t = parseFloat(chamCongData[getCCKey(dym, nv.id, d, 'thuong')] || 0);
+      const x = parseFloat(chamCongData[getCCKey(dym, nv.id, d, 'xit')] || 0);
+      return { luong: t * 50000 + x * 63000, gioThuong: t, gioXit: x };
+    } else if (nv.loai === 'thue_ngoai_xatan') {
+      const t = parseFloat(chamCongData[getCCKey(dym, nv.id, d, 'thuong')] || 0);
+      return { luong: t * 50000, gioThuong: t, gioXit: 0 };
+    } else if (nv.loai === 'thue_ngoai_corau') {
+      const t = parseFloat(chamCongData[getCCKey(dym, nv.id, d, 'thuong')] || 0);
+      return { luong: t * 44000, gioThuong: t, gioXit: 0 };
+    } else { // thue_ngoai_khac
+      const luong = parseFloat(chamCongData[`khac_${dym}_${nv.id}_${d}`] || 0);
+      return { luong, gioThuong: 0, gioXit: 0 };
+    }
+  }
+
+  function loaiBadge(loai) {
+    const map = {
+      thue_ngoai:       '<span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:4px">Thường</span>',
+      thue_ngoai_xatan: '<span style="font-size:10px;background:#fef9c3;color:#854d0e;padding:1px 5px;border-radius:4px">Xả Tàn</span>',
+      thue_ngoai_corau: '<span style="font-size:10px;background:#e0f2fe;color:#075985;padding:1px 5px;border-radius:4px">Làm Cỏ/Râu</span>',
+      thue_ngoai_khac:  '<span style="font-size:10px;background:#f3e8ff;color:#6b21a8;padding:1px 5px;border-radius:4px">Khác</span>',
+    };
+    return map[loai] || loai;
+  }
+
+  let html = `<div style="margin-bottom:12px;font-size:13px;color:var(--muted)">
+    📌 Đơn giá: Thường <b>50,000 đ/giờ</b> · Xịt thuốc <b>63,000 đ/giờ</b> · Xả Tàn <b>50,000 đ/giờ</b> · Làm Cỏ/Cắt Râu <b>44,000 đ/giờ</b> · Công Khác <b>nhập tay</b>
+  </div>`;
+
+  let grandTotal = 0;
+  const nvGrandTotal = {}; // nvId -> total
+  thuengoai.forEach(nv => { nvGrandTotal[nv.id] = 0; });
+
+  weekRanges.forEach((week, wIdx) => {
+    // Get all dates in range
+    const rangeDays = [];
+    const cur = new Date(week.from + 'T00:00:00');
+    const end = new Date(week.to + 'T00:00:00');
+    while (cur <= end) {
+      rangeDays.push(new Date(cur));
+      cur.setDate(cur.getDate() + 1);
+    }
+
+    const f = new Date(week.from + 'T00:00:00').toLocaleDateString('vi-VN');
+    const t = new Date(week.to + 'T00:00:00').toLocaleDateString('vi-VN');
+
+    let totalTuanTien = 0;
+    let tuanRows = '';
+
+    thuengoai.forEach(nv => {
+      let gioThuong = 0, gioXit = 0, tong = 0;
+      rangeDays.forEach(dt => {
+        const dym = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}`;
+        const d = dt.getDate();
+        const r = tinhLuongNgay(nv, dym, d);
+        gioThuong += r.gioThuong;
+        gioXit    += r.gioXit;
+        tong      += r.luong;
+      });
+
+      totalTuanTien   += tong;
+      nvGrandTotal[nv.id] = (nvGrandTotal[nv.id] || 0) + tong;
+
+      // Hiển thị cột chi tiết theo từng nhóm
+      let detailCols = '';
+      if (nv.loai === 'thue_ngoai') {
+        const tienThuong = gioThuong * 50000;
+        const tienXit    = gioXit * 63000;
+        detailCols = `
+          <td class="td-num">${gioThuong > 0 ? gioThuong + ' giờ' : '<span style="color:#ccc">—</span>'}</td>
+          <td class="td-num" style="color:var(--red)">${gioXit > 0 ? gioXit + ' giờ' : '<span style="color:#ccc">—</span>'}</td>
+          <td class="td-num">${tienThuong > 0 ? fmt(tienThuong) + ' đ' : '<span style="color:#ccc">—</span>'}</td>
+          <td class="td-num" style="color:var(--red)">${tienXit > 0 ? fmt(tienXit) + ' đ' : '<span style="color:#ccc">—</span>'}</td>`;
+      } else if (nv.loai === 'thue_ngoai_xatan') {
+        detailCols = `
+          <td class="td-num">${gioThuong > 0 ? gioThuong + ' giờ × 50k' : '<span style="color:#ccc">—</span>'}</td>
+          <td class="td-num" colspan="3" style="color:var(--muted);font-size:11px">Xả Tàn</td>`;
+      } else if (nv.loai === 'thue_ngoai_corau') {
+        detailCols = `
+          <td class="td-num">${gioThuong > 0 ? gioThuong + ' giờ × 44k' : '<span style="color:#ccc">—</span>'}</td>
+          <td class="td-num" colspan="3" style="color:var(--muted);font-size:11px">Làm Cỏ/Cắt Râu</td>`;
+      } else { // thue_ngoai_khac
+        detailCols = `
+          <td class="td-num" colspan="4" style="color:var(--muted);font-size:11px">Công Khác (nhập tay)</td>`;
+      }
+
+      tuanRows += `<tr>
+        <td><code style="background:var(--green-pale);padding:2px 7px;border-radius:4px;font-size:11px">${nv.id}</code></td>
+        <td><b>${nv.ten}</b> ${loaiBadge(nv.loai)}</td>
+        ${detailCols}
+        <td class="td-num fw-700" style="color:${tong>0?'var(--green-mid)':'var(--muted)'}">
+          ${tong > 0 ? fmt(tong) + ' đ' : '—'}
+        </td>
+      </tr>`;
+    });
+
+    grandTotal += totalTuanTien;
+
+    html += `
+      <div class="card mt-16">
+        <div class="card-header">
+          <h2>📅 ${week.label}</h2>
+          <span style="font-size:12px;color:var(--muted);font-weight:400">${f} – ${t} · ${rangeDays.length} ngày</span>
+        </div>
+        <div class="card-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mã NV</th><th>Họ Tên</th>
+                  <th style="text-align:right">Giờ Thường</th>
+                  <th style="text-align:right">Giờ Xịt Thuốc</th>
+                  <th style="text-align:right">Tiền Thường</th>
+                  <th style="text-align:right">Tiền Xịt</th>
+                  <th style="text-align:right">Tổng ${week.label}</th>
+                </tr>
+              </thead>
+              <tbody>${tuanRows}</tbody>
+              <tfoot>
+                <tr style="background:var(--green-pale)">
+                  <td colspan="6" style="font-weight:700;padding:10px 12px;color:var(--green-deep)">
+                    💵 Tổng Chi ${week.label}
+                  </td>
+                  <td class="td-num fw-700" style="color:var(--green-deep);padding:10px 12px;font-size:14px">
+                    ${totalTuanTien > 0 ? fmt(totalTuanTien) + ' đ' : '0 đ'}
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  // ── TỔNG HỢP TOÀN BỘ ──
+  html += `
+    <div class="card mt-16">
+      <div class="card-header"><h2>📊 Tổng Hợp Tất Cả Tuần</h2></div>
+      <div class="card-body">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã NV</th><th>Họ Tên</th>
+                ${weekRanges.map(w => `<th style="text-align:right">${w.label}</th>`).join('')}
+                <th style="text-align:right;background:rgba(255,255,255,.15)">Tổng Tháng</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${thuengoai.map(nv => {
+                const weekCols = weekRanges.map(week => {
+                  const rangeDays2 = [];
+                  const c2 = new Date(week.from + 'T00:00:00');
+                  const e2 = new Date(week.to + 'T00:00:00');
+                  while (c2 <= e2) { rangeDays2.push(new Date(c2)); c2.setDate(c2.getDate()+1); }
+                  let t = 0;
+                  rangeDays2.forEach(dt => {
+                    const dym2 = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}`;
+                    t += tinhLuongNgay(nv, dym2, dt.getDate()).luong;
+                  });
+                  return `<td class="td-num">${t > 0 ? fmt(t) + ' đ' : '—'}</td>`;
+                }).join('');
+                const tot = nvGrandTotal[nv.id] || 0;
+                return `<tr>
+                  <td><code style="background:var(--green-pale);padding:2px 7px;border-radius:4px;font-size:11px">${nv.id}</code></td>
+                  <td><b>${nv.ten}</b></td>
+                  ${weekCols}
+                  <td class="td-num fw-700" style="color:var(--green-mid)">${tot > 0 ? fmt(tot) + ' đ' : '—'}</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+            <tfoot>
+              <tr style="background:var(--green-deep)">
+                <td colspan="2" style="color:var(--white);font-weight:700;padding:10px 12px">Tổng Chi Mỗi Tuần</td>
+                ${weekRanges.map(week => {
+                  const rangeDays3 = [];
+                  const c3 = new Date(week.from + 'T00:00:00');
+                  const e3 = new Date(week.to + 'T00:00:00');
+                  while (c3 <= e3) { rangeDays3.push(new Date(c3)); c3.setDate(c3.getDate()+1); }
+                  let wt = 0;
+                  thuengoai.forEach(nv => {
+                    rangeDays3.forEach(dt => {
+                      const dym3 = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}`;
+                      wt += tinhLuongNgay(nv, dym3, dt.getDate()).luong;
+                    });
+                  });
+                  return `<td class="td-num" style="color:var(--gold-light);font-weight:700;padding:10px 12px">${fmt(wt)} đ</td>`;
+                }).join('')}
+                <td class="td-num" style="color:var(--gold-light);font-size:16px;font-weight:800;padding:10px 12px">${fmt(grandTotal)} đ</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-16" style="background:linear-gradient(135deg,var(--green-deep),var(--green-mid));border:none">
+      <div class="card-body" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>
+          <div style="color:rgba(255,255,255,.7);font-size:12px;margin-bottom:3px">TỔNG CHI LƯƠNG THUÊ NGOÀI</div>
+          <div style="color:rgba(255,255,255,.9);font-size:13px">${weekRanges.length} tuần · ${thuengoai.length} nhân viên</div>
+        </div>
+        <div style="color:var(--gold-light);font-size:28px;font-weight:800">${fmt(grandTotal)} đ</div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('luongTuanContainer').innerHTML = html;
+}
+
+// ── LƯƠNG THÁNG ──────────────────────────────────────────────────────────────
+function renderLuongThang() {
+  const ym = document.getElementById('lttThang').value;
+  if (!ym) return;
+
+  const [y, m] = ym.split('-');
+  const days = getDaysInMonth(ym);
+  const targetNV = nhanVienList.filter(n => n.trangThai === 'active' && ['nhan_vien','thuc_tap','quan_ly','tu_do'].includes(n.loai));
+
+  if (targetNV.length === 0) {
+    document.getElementById('luongThangContainer').innerHTML = `<div class="empty-state"><div class="icon">👤</div><p>Không có nhân viên trả lương theo tháng</p></div>`;
+    return;
+  }
+
+  let totalMonth = 0;
+
+  let rows = targetNV.map(nv => {
+    let detail = '', luong = 0;
+
+    if (nv.loai === 'quan_ly') {
+      let ngayCong = 0;
+      for (let d = 1; d <= days; d++) {
+        const key = getCCKey(ym, nv.id, d, 'ngay');
+        if (chamCongData[key] === '1') ngayCong++;
+      }
+      const totalWorkDays = countWorkDaysInMonth(ym);
+      const dungHon15 = ngayCong >= 15;
+      const luongCB = ngayCong * 200000;
+      const bonus = dungHon15 ? 6000000 : 3000000;
+      const phucap = dungHon15 ? 1000000 : 0;
+      luong = luongCB + bonus + phucap;
+      detail = `${ngayCong}/${totalWorkDays} ngày · ${fmt(luongCB)}đ + ${fmt(bonus)}đ${phucap?' + '+fmt(phucap)+'đ (phụ cấp)':''}`;
+    } else if (nv.loai === 'nhan_vien') {
+      let gioTong = 0;
+      for (let d = 1; d <= days; d++) gioTong += parseFloat(chamCongData[getCCKey(ym, nv.id, d, 'thuong')] || 0);
+      luong = gioTong * 43000;
+      detail = `${gioTong} giờ × 43,000 đ/giờ`;
+    } else if (nv.loai === 'thuc_tap') {
+      let gioTong = 0;
+      for (let d = 1; d <= days; d++) gioTong += parseFloat(chamCongData[getCCKey(ym, nv.id, d, 'thuong')] || 0);
+      luong = gioTong * 37500;
+      detail = `${gioTong} giờ × 37,500 đ/giờ`;
+    } else if (nv.loai === 'tu_do') {
+      // Custom salary input
+      const keyTuDo = `tudo_${ym}_${nv.id}`;
+      const saved = chamCongData[keyTuDo] || '';
+      luong = parseFloat(saved) || 0;
+      detail = `<input type="number" class="form-control" value="${saved}" placeholder="Nhập lương..." 
+        style="max-width:180px;display:inline-block"
+        onchange="chamCongData['${keyTuDo}']=this.value;saveData()"
+        title="Nhập lương tháng cho nhân viên tự do">`;
+    }
+
+    totalMonth += luong;
+
+    return `
+      <tr>
+        <td><code style="background:var(--green-pale);padding:2px 7px;border-radius:4px;font-size:11px">${nv.id}</code></td>
+        <td><b>${nv.ten}</b></td>
+        <td>${loaiBadge(nv.loai)}</td>
+        <td class="text-muted" style="font-size:12px">${detail}</td>
+        <td class="td-num fw-700" style="color:${nv.loai==='tu_do'?'var(--muted)':'var(--green-mid)'}">
+          ${nv.loai === 'tu_do' ? '' : fmt(luong) + ' đ'}
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  document.getElementById('luongThangContainer').innerHTML = `
+    <div style="margin-bottom:12px;font-size:13px;color:var(--muted)">
+      📌 Bảng lương tháng ${m}/${y} — Nhân Viên CT · Thực Tập · Quản Lý · Tự Do
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã NV</th><th>Họ Tên</th><th>Loại NV</th>
+              <th>Chi Tiết Tính</th><th style="text-align:right">Lương Tháng</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+          <tfoot>
+            <tr style="background:var(--green-deep)">
+              <td colspan="4" style="font-weight:700;color:var(--white);padding:12px 12px">
+                💰 Tổng Chi Lương Tháng ${m}/${y}
+              </td>
+              <td class="td-num" style="color:var(--gold-light);font-size:16px;font-weight:800;padding:12px 12px">
+                ${fmt(totalMonth)} đ
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div class="mt-24">
+      <div class="section-title" style="font-size:16px">📊 Chi Tiết Theo Từng Nhân Viên</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:16px">
+        ${targetNV.map(nv => renderSalaryCard(nv, ym)).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderSalaryCard(nv, ym) {
+  const days = getDaysInMonth(ym);
+  const [y, m] = ym.split('-');
+  let rows = [], luong = 0;
+
+  if (nv.loai === 'quan_ly') {
+    let ngayCong = 0;
+    for (let d = 1; d <= days; d++) {
+      if (chamCongData[getCCKey(ym, nv.id, d, 'ngay')] === '1') ngayCong++;
+    }
+    const totalWorkDays = countWorkDaysInMonth(ym);
+    const dungHon15 = ngayCong >= 15;
+    const luongCB = ngayCong * 200000;
+    const bonus = dungHon15 ? 6000000 : 3000000;
+    const phucap = dungHon15 ? 1000000 : 0;
+    luong = luongCB + bonus + phucap;
+
+    rows = [
+      { label: `Ngày công (${ngayCong}/${totalWorkDays} ngày)`, val: fmt(luongCB) + ' đ' },
+      { label: `Lương cơ bản (${dungHon15 ? '≥15 ngày' : '<15 ngày'})`, val: fmt(bonus) + ' đ' },
+      ...(phucap ? [{ label: 'Phụ cấp', val: fmt(phucap) + ' đ' }] : []),
+    ];
+  } else if (nv.loai === 'nhan_vien') {
+    let gio = 0;
+    for (let d = 1; d <= days; d++) gio += parseFloat(chamCongData[getCCKey(ym, nv.id, d, 'thuong')] || 0);
+    luong = gio * 43000;
+    rows = [{ label: `${gio} giờ × 43,000 đ`, val: fmt(luong) + ' đ' }];
+  } else if (nv.loai === 'thuc_tap') {
+    let gio = 0;
+    for (let d = 1; d <= days; d++) gio += parseFloat(chamCongData[getCCKey(ym, nv.id, d, 'thuong')] || 0);
+    luong = gio * 37500;
+    rows = [{ label: `${gio} giờ × 37,500 đ`, val: fmt(luong) + ' đ' }];
+  } else {
+    const keyTuDo = `tudo_${ym}_${nv.id}`;
+    luong = parseFloat(chamCongData[keyTuDo]) || 0;
+    rows = [{ label: 'Lương theo sản lượng', val: luong ? fmt(luong) + ' đ' : 'Chưa nhập' }];
+  }
+
+  return `
+    <div class="card">
+      <div class="card-header">
+        <h2>${loaiBadge(nv.loai)} ${nv.ten}</h2>
+        <span style="font-size:11px;color:var(--muted)">${nv.id}</span>
+      </div>
+      <div class="card-body">
+        ${rows.map((r,i) => `
+          <div class="salary-row ${i===rows.length-1?'':''}">
+            <span class="label">${r.label}</span>
+            <span class="val">${r.val}</span>
+          </div>
+        `).join('')}
+        <div class="salary-row salary-total" style="margin-top:8px">
+          <span class="label">💰 Tổng Lương Tháng</span>
+          <span class="val">${luong ? fmt(luong) + ' đ' : '—'}</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ── XUẤT / NHẬP JSON BACKUP ───────────────────────────────────────────────────
+function exportBackupJSON() {
+  const payload = {
+    version: DATA_VERSION,
+    exportedAt: new Date().toISOString(),
+    nhanVienList,
+    chamCongData,
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  const date = new Date().toLocaleDateString('vi-VN').replace(/\//g, '-');
+  a.download = `VuonMai_Backup_${date}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function importBackupJSON() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json';
+  input.onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        if (!data.nhanVienList || !data.chamCongData) throw new Error('File không hợp lệ');
+        if (!confirm(`📂 Nhập dữ liệu từ file:\n"${file.name}"\n\nXuất khẩu lúc: ${data.exportedAt ? new Date(data.exportedAt).toLocaleString('vi-VN') : 'Không rõ'}\n\nDữ liệu hiện tại sẽ bị ghi đè. Tiếp tục?`)) return;
+        nhanVienList = data.nhanVienList;
+        chamCongData = data.chamCongData;
+        saveData();
+        renderDashboard();
+        renderNhanSuTable();
+        renderChamCong();
+        alert('✅ Nhập dữ liệu thành công!');
+      } catch(err) {
+        alert('❌ Lỗi đọc file: ' + err.message);
+      }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+// ── XUẤT CHẤM CÔNG RA EXCEL (CSV UTF-8) ──────────────────────────────────────
+function exportChamCong() {
+  const ym = document.getElementById('ccThang').value;
+  if (!ym) return alert('Vui lòng chọn tháng trước!');
+  const [y, m] = ym.split('-');
+  const days = getDaysInMonth(ym);
+  const dayNames = ['CN','T2','T3','T4','T5','T6','T7'];
+
+  // Header row 1: tên cột
+  let header1 = 'Mã NV,Họ Tên,Loại NV';
+  let header2 = ',,';
+  for (let d = 1; d <= days; d++) {
+    const dow = getDayOfWeek(ym, d);
+    header1 += `,${d}/${m}`;
+    header2 += `,${dayNames[dow]}`;
+  }
+  header1 += ',Tổng Giờ T,Tổng Giờ X,Tổng Giờ,Ngày Công\n';
+  header2 += ',,,,,\n';
+
+  let csv = '\uFEFF' + header1 + header2;
+
+  nhanVienList.filter(n => n.trangThai === 'active').forEach(nv => {
+    const loaiLabel = {
+      quan_ly:'Quản Lý', nhan_vien:'Nhân Viên CT', thuc_tap:'Thực Tập',
+      tu_do:'Tự Do', thue_ngoai:'Thuê Ngoài – Công/Xịt',
+      thue_ngoai_xatan:'Thuê Ngoài – Xả Tàn',
+      thue_ngoai_corau:'Thuê Ngoài – Làm Cỏ/Râu',
+      thue_ngoai_khac:'Thuê Ngoài – Công Khác',
+    }[nv.loai] || nv.loai;
+
+    let row = `${nv.id},"${nv.ten}","${loaiLabel}"`;
+    let totalT = 0, totalX = 0, totalNgay = 0;
+
+    for (let d = 1; d <= days; d++) {
+      if (nv.loai === 'quan_ly') {
+        const key = getCCKey(ym, nv.id, d, 'ngay');
+        const v = chamCongData[key] === '1' ? 1 : 0;
+        totalNgay += v;
+        row += `,${v ? '✓' : ''}`;
+      } else if (nv.loai === 'thue_ngoai') {
+        const t = parseFloat(chamCongData[getCCKey(ym, nv.id, d, 'thuong')]) || 0;
+        const x = parseFloat(chamCongData[getCCKey(ym, nv.id, d, 'xit')]) || 0;
+        totalT += t; totalX += x;
+        row += `,${t || x ? (t + (x ? '/'+x : '')) : ''}`;
+      } else {
+        const t = parseFloat(chamCongData[getCCKey(ym, nv.id, d, 'thuong')]) || 0;
+        totalT += t;
+        row += `,${t || ''}`;
+      }
+    }
+
+    const tongGio = totalT + totalX;
+    row += `,${totalT || ''},${totalX || ''},${tongGio || ''},${nv.loai === 'quan_ly' ? totalNgay : ''}`;
+    csv += row + '\n';
+  });
+
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `ChamCong_T${m}_${y}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// ── IN BẢNG LƯƠNG ─────────────────────────────────────────────────────────────
+function printSection(panelId) {
+  // Lấy nội dung section cần in
+  const panel = document.getElementById('panel-' + panelId);
+  if (!panel) { window.print(); return; }
+
+  const title = {
+    'luong-tuan': 'Bảng Lương Theo Tuần – VƯỜN MAI HỮU ĐỨC',
+    'luong-thang': 'Bảng Lương Theo Tháng – VƯỜN MAI HỮU ĐỨC',
+    'chamcong': 'Bảng Chấm Công – VƯỜN MAI HỮU ĐỨC',
+    'thuong': 'Bảng Thưởng Chuyên Cần – VƯỜN MAI HỮU ĐỨC',
+  }[panelId] || 'VƯỜN MAI HỮU ĐỨC';
+
+  const content = panel.innerHTML;
+  const printWin = window.open('', '_blank', 'width=1200,height=800');
+  printWin.document.write(`
+    <!DOCTYPE html><html lang="vi"><head>
+    <meta charset="UTF-8">
+    <title>${title}</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; color: #1c1c1e; background: #fff; padding: 20px; }
+      h1 { font-size: 18px; color: #1a3a2a; margin-bottom: 4px; }
+      .print-header { border-bottom: 2px solid #c8972a; margin-bottom: 16px; padding-bottom: 10px; }
+      .print-date { font-size: 11px; color: #6b7280; margin-bottom: 12px; }
+      table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 16px; }
+      thead tr { background: #1a3a2a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      thead th { padding: 7px 8px; color: #fff !important; font-weight: 600; text-align: left; white-space: nowrap; }
+      tbody tr { border-bottom: 1px solid #e2d9c8; }
+      tbody tr:nth-child(even) { background: #fdf3dc; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      tbody td { padding: 6px 8px; }
+      .td-num { text-align: right; }
+      tfoot tr { background: #1a3a2a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      tfoot td { padding: 8px; color: #fff !important; font-weight: 700; }
+      .badge { display: inline-block; padding: 2px 7px; border-radius: 12px; font-size: 10px; font-weight: 600; }
+      .card { border: 1px solid #e2d9c8; border-radius: 8px; overflow: hidden; margin-bottom: 16px; }
+      .card-header { background: #e8f5ec; padding: 10px 14px; font-weight: 700; font-size: 13px; color: #1a3a2a; }
+      .salary-row { display: flex; justify-content: space-between; padding: 6px 12px; border-bottom: 1px solid #f0ebe0; }
+      .salary-total { background: #2d5e3e !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .salary-total .label, .salary-total .val { color: #fff !important; }
+      .section-title { font-size: 15px; font-weight: 700; color: #1a3a2a; margin: 12px 0 6px; }
+      .btn, .filter-bar, .week-range-row button, .modal-overlay, .tabs-wrapper,
+      button:not(.no-print) { display: none !important; }
+      .empty-state { display: none !important; }
+      @page { margin: 15mm; size: A4 landscape; }
+    </style>
+    </head><body>
+    <div class="print-header">
+      <h1>🌸 VƯỜN MAI HỮU ĐỨC – ${title}</h1>
+      <div class="print-date">In lúc: ${new Date().toLocaleString('vi-VN')}</div>
+    </div>
+    ${content}
+    <script>window.onload = function(){ window.print(); window.close(); }<\/script>
+    </body></html>
+  `);
+  printWin.document.close();
+}
+
+// ── XUẤT BẢNG LƯƠNG RA EXCEL ──────────────────────────────────────────────────
+function exportLuongThangExcel() {
+  const ym = document.getElementById('lttThang').value;
+  if (!ym) return alert('Vui lòng chọn tháng!');
+  const [y, m] = ym.split('-');
+  const days = getDaysInMonth(ym);
+  const targetNV = nhanVienList.filter(n => n.trangThai === 'active' && ['nhan_vien','thuc_tap','quan_ly','tu_do'].includes(n.loai));
+
+  let csv = `\uFEFFBảng Lương Tháng ${m}/${y} – VƯỜN MAI HỮU ĐỨC\n\n`;
+  csv += 'Mã NV,Họ Tên,Loại NV,Chi Tiết,Lương Tháng (đ)\n';
+
+  let total = 0;
+  targetNV.forEach(nv => {
+    let detail = '', luong = 0;
+    if (nv.loai === 'quan_ly') {
+      let ngayCong = 0;
+      for (let d = 1; d <= days; d++) if (chamCongData[getCCKey(ym, nv.id, d, 'ngay')] === '1') ngayCong++;
+      const dungHon15 = ngayCong >= 15;
+      luong = ngayCong*200000 + (dungHon15?6000000:3000000) + (dungHon15?1000000:0);
+      detail = `${ngayCong} ngày công`;
+    } else if (nv.loai === 'nhan_vien') {
+      let gio = 0;
+      for (let d = 1; d <= days; d++) gio += parseFloat(chamCongData[getCCKey(ym, nv.id, d, 'thuong')]||0);
+      luong = gio * 43000;
+      detail = `${gio} giờ × 43,000đ`;
+    } else if (nv.loai === 'thuc_tap') {
+      let gio = 0;
+      for (let d = 1; d <= days; d++) gio += parseFloat(chamCongData[getCCKey(ym, nv.id, d, 'thuong')]||0);
+      luong = gio * 37500;
+      detail = `${gio} giờ × 37,500đ`;
+    } else {
+      luong = parseFloat(chamCongData[`tudo_${ym}_${nv.id}`]) || 0;
+      detail = 'Lương tự do';
+    }
+    total += luong;
+    const loaiLabel = {quan_ly:'Quản Lý',nhan_vien:'Nhân Viên CT',thuc_tap:'Thực Tập',tu_do:'Tự Do'}[nv.loai]||nv.loai;
+    csv += `${nv.id},"${nv.ten}","${loaiLabel}","${detail}",${luong}\n`;
+  });
+  csv += `,,,,\n,,,TỔNG CỘNG,${total}\n`;
+
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `LuongThang_T${m}_${y}.csv`;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function exportLuongTuanExcel() {
+  if (weekRanges.length === 0) return alert('Chưa có tuần nào!');
+  const ym = document.getElementById('ltThang').value;
+  const [y, m] = ym ? ym.split('-') : ['',''];
+  const thuengoai = nhanVienList.filter(n => n.trangThai === 'active' && isThuengoaiGroup(n.loai));
+
+  let csv = `\uFEFFBảng Lương Thuê Ngoài – VƯỜN MAI HỮU ĐỨC\n\n`;
+  csv += `Mã NV,Họ Tên,Loại NV`;
+  weekRanges.forEach(w => csv += `,"${w.label} (${w.from} – ${w.to})"`);
+  csv += ',Tổng Lương (đ)\n';
+
+  thuengoai.forEach(nv => {
+    csv += `${nv.id},"${nv.ten}","${nv.loai}"`;
+    let grand = 0;
+    weekRanges.forEach(wr => {
+      const from = new Date(wr.from+'T00:00:00'), to = new Date(wr.to+'T00:00:00');
+      let luong = 0;
+      for (let dt = new Date(from); dt <= to; dt.setDate(dt.getDate()+1)) {
+        const dym = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}`;
+        const d = dt.getDate();
+        if (nv.loai === 'thue_ngoai') {
+          const t = parseFloat(chamCongData[getCCKey(dym,nv.id,d,'thuong')])||0;
+          const x = parseFloat(chamCongData[getCCKey(dym,nv.id,d,'xit')])||0;
+          luong += t*50000 + x*63000;
+        } else if (nv.loai === 'thue_ngoai_xatan') {
+          luong += (parseFloat(chamCongData[getCCKey(dym,nv.id,d,'thuong')])||0)*50000;
+        } else if (nv.loai === 'thue_ngoai_corau') {
+          luong += (parseFloat(chamCongData[getCCKey(dym,nv.id,d,'thuong')])||0)*44000;
+        } else {
+          luong += parseFloat(chamCongData[`khac_${dym}_${nv.id}_${d}`])||0;
+        }
+      }
+      grand += luong;
+      csv += `,${luong}`;
+    });
+    csv += `,${grand}\n`;
+  });
+
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `LuongTuan_${new Date().toLocaleDateString('vi-VN').replace(/\//g,'-')}.csv`;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// ── THƯỞNG CHUYÊN CẦN ────────────────────────────────────────────────────────
+
+function getThuongKey(ym, nvId) {
+  return `thuong_${ym}_${nvId}`;
+}
+function getThuongLoaiKey(ym, nvId) {
+  return `thuong_loai_${ym}_${nvId}`;
+}
+
+// Tính ngày công thực tế từ chamCongData
+function tinhNgayCong(ym, nvId) {
+  const days = getDaysInMonth(ym);
+  let ngayCong = 0;
+  if (isThuengoaiGroup(nhanVienList.find(n=>n.id===nvId)?.loai||'')) {
+    // Thuê ngoài: đếm ngày có ghi giờ > 0
+    for (let d = 1; d <= days; d++) {
+      const gioT = parseFloat(chamCongData[getCCKey(ym, nvId, d, 'thuong')] || 0);
+      const gioX = parseFloat(chamCongData[getCCKey(ym, nvId, d, 'xit')] || 0);
+      const khac = parseFloat(chamCongData[`khac_${ym}_${nvId}_${d}`] || 0);
+      if (gioT > 0 || gioX > 0 || khac > 0) ngayCong++;
+    }
+  } else {
+    // Nội bộ: dùng key 'ngay' = '1'
+    for (let d = 1; d <= days; d++) {
+      if (chamCongData[getCCKey(ym, nvId, d, 'ngay')] === '1') ngayCong++;
+    }
+  }
+  return ngayCong;
+}
+
+// Xếp loại tự động theo ngày công
+function xepLoaiTheoNgayCong(ngayCong) {
+  if (ngayCong >= 25) return 'A';
+  if (ngayCong > 0)   return 'B';
+  return '';
+}
+
+const THUONG_MUC = { S: 1500000, A: 500000, B: 300000 };
+
+function onThuongThangChange() {
+  renderThuong();
+}
+
+// Tự động xếp loại dựa trên ngày công chấm công
+function autoXepLoaiThuong() {
+  const ym = document.getElementById('thuongThang').value;
+  if (!ym) return alert('Vui lòng chọn tháng trước!');
+  const allNV = nhanVienList.filter(n => n.trangThai === 'active');
+  allNV.forEach(nv => {
+    const nc = tinhNgayCong(ym, nv.id);
+    const loai = xepLoaiTheoNgayCong(nc);
+    if (loai) {
+      chamCongData[getThuongLoaiKey(ym, nv.id)] = loai;
+      chamCongData[getThuongKey(ym, nv.id)] = THUONG_MUC[loai];
+    } else {
+      delete chamCongData[getThuongLoaiKey(ym, nv.id)];
+      delete chamCongData[getThuongKey(ym, nv.id)];
+    }
+  });
+  saveData();
+  renderThuong();
+}
+
+// Xóa toàn bộ thưởng tháng này — BUG FIX: xóa cả loai key
+function resetThuong() {
+  const ym = document.getElementById('thuongThang').value;
+  if (!ym) return alert('Vui lòng chọn tháng!');
+  if (!confirm(`Xác nhận xóa toàn bộ dữ liệu thưởng tháng ${ym}?`)) return;
+  // Xóa tất cả key thuong và thuong_loai trong chamCongData cho tháng này
+  Object.keys(chamCongData).forEach(k => {
+    if (k.startsWith(`thuong_${ym}_`) || k.startsWith(`thuong_loai_${ym}_`)) {
+      delete chamCongData[k];
+    }
+  });
+  saveData();
+  renderThuong();
+}
+
+// Khi người dùng chọn xếp loại thủ công từ dropdown trong bảng
+function onChangeLoai(ym, nvId, loai) {
+  if (!loai) {
+    delete chamCongData[getThuongLoaiKey(ym, nvId)];
+    delete chamCongData[getThuongKey(ym, nvId)];
+  } else {
+    chamCongData[getThuongLoaiKey(ym, nvId)] = loai;
+    chamCongData[getThuongKey(ym, nvId)] = THUONG_MUC[loai];
+  }
+  saveData();
+  // Cập nhật ô tiền thưởng hiển thị không cần re-render toàn bộ
+  const mucEl = document.getElementById(`thuong_muc_${nvId}`);
+  const tienEl = document.getElementById(`thuong_tien_${nvId}`);
+  const badgeEl = document.getElementById(`thuong_badge_${nvId}`);
+  const muc = loai ? THUONG_MUC[loai] : 0;
+  if (mucEl) mucEl.textContent = muc ? fmt(muc) + ' đ' : '—';
+  if (tienEl) tienEl.textContent = muc ? fmt(muc) + ' đ' : '—';
+  if (tienEl) tienEl.style.color = muc ? 'var(--gold)' : 'var(--muted)';
+  if (badgeEl) badgeEl.innerHTML = renderLoaiBadge(loai);
+  // Cập nhật tổng
+  updateThuongTotal(ym);
+}
+
+function renderLoaiBadge(loai) {
+  if (loai === 'S') return `<span style="display:inline-block;padding:2px 10px;border-radius:20px;font-weight:800;font-size:12px;background:linear-gradient(90deg,#c8972a,#f0c040);color:#1a3a2a">⭐ Loại S</span>`;
+  if (loai === 'A') return `<span style="display:inline-block;padding:2px 10px;border-radius:20px;font-weight:800;font-size:12px;background:#dcfce7;color:#166534">✅ Loại A</span>`;
+  if (loai === 'B') return `<span style="display:inline-block;padding:2px 10px;border-radius:20px;font-weight:800;font-size:12px;background:#dbeafe;color:#1d4ed8">📋 Loại B</span>`;
+  return `<span style="color:#ccc;font-size:12px">—</span>`;
+}
+
+function updateThuongTotal(ym) {
+  const allNV = nhanVienList.filter(n => n.trangThai === 'active');
+  let total = 0;
+  allNV.forEach(nv => {
+    total += parseInt(chamCongData[getThuongKey(ym, nv.id)] || 0);
+  });
+  document.querySelectorAll('.thuong-grand-total').forEach(el => {
+    el.textContent = fmt(total) + ' đ';
+  });
+}
+
+function renderThuong() {
+  const ym = document.getElementById('thuongThang').value;
+  if (!ym) {
+    document.getElementById('thuongContainer').innerHTML = `<div class="empty-state"><div class="icon">📅</div><p>Vui lòng chọn tháng</p></div>`;
+    return;
+  }
+  const [y, m] = ym.split('-');
+  const allNV = nhanVienList.filter(n => n.trangThai === 'active');
+  if (allNV.length === 0) {
+    document.getElementById('thuongContainer').innerHTML = `<div class="empty-state"><div class="icon">👤</div><p>Không có nhân viên đang hoạt động</p></div>`;
+    return;
+  }
+
+  const loaiNVLabel = {
+    thue_ngoai:'Thuê Ngoài – Thường', thue_ngoai_xatan:'Thuê Ngoài – Xả Tàn',
+    thue_ngoai_corau:'Thuê Ngoài – Làm Cỏ/Râu', thue_ngoai_khac:'Thuê Ngoài – Khác',
+    nhan_vien:'Nhân Viên CT', thuc_tap:'Thực Tập', quan_ly:'Quản Lý', tu_do:'Tự Do',
+  };
+
+  let totalThuong = 0;
+  let rows = '';
+  let stt = 1;
+  let demS = 0, demA = 0, demB = 0, demKhong = 0;
+
+  allNV.forEach(nv => {
+    const savedLoai = chamCongData[getThuongLoaiKey(ym, nv.id)] || '';
+    const ngayCong  = tinhNgayCong(ym, nv.id);
+    const mucThuong = savedLoai ? THUONG_MUC[savedLoai] : 0;
+    if (mucThuong) totalThuong += mucThuong;
+
+    if (savedLoai === 'S') demS++;
+    else if (savedLoai === 'A') demA++;
+    else if (savedLoai === 'B') demB++;
+    else demKhong++;
+
+    // Row background
+    const rowBg = savedLoai === 'S' ? '#fffbeb' : savedLoai === 'A' ? '#f0fdf4' : savedLoai === 'B' ? '#eff6ff' : '#fff';
+
+    rows += `<tr style="background:${rowBg}">
+      <td style="text-align:center;color:var(--muted);font-size:12px">${stt++}</td>
+      <td><code style="background:var(--green-pale);padding:2px 7px;border-radius:4px;font-size:11px">${nv.id}</code></td>
+      <td><b>${nv.ten}</b></td>
+      <td style="font-size:12px;color:var(--muted)">${loaiNVLabel[nv.loai]||nv.loai}</td>
+      <td style="text-align:center;font-weight:700;font-size:13px;color:${ngayCong>=25?'var(--green-mid)':ngayCong>0?'#2563eb':'#ccc'}">
+        ${ngayCong > 0 ? ngayCong + ' ngày' : '<span style="color:#ccc">—</span>'}
+      </td>
+      <td style="text-align:center">
+        <select onchange="onChangeLoai('${ym}','${nv.id}',this.value)"
+          style="padding:4px 8px;border-radius:6px;border:1px solid #d1d5db;font-weight:700;font-size:12px;cursor:pointer;
+          background:${savedLoai==='S'?'#fef9c3':savedLoai==='A'?'#dcfce7':savedLoai==='B'?'#dbeafe':'#f1f5f9'}">
+          <option value="" ${!savedLoai?'selected':''}>— Chưa xếp —</option>
+          <option value="S" ${savedLoai==='S'?'selected':''}>⭐ Loại S – 1,500,000đ</option>
+          <option value="A" ${savedLoai==='A'?'selected':''}>✅ Loại A – 500,000đ</option>
+          <option value="B" ${savedLoai==='B'?'selected':''}>📋 Loại B – 300,000đ</option>
+        </select>
+      </td>
+      <td style="text-align:center" id="thuong_badge_${nv.id}">${renderLoaiBadge(savedLoai)}</td>
+      <td class="td-num fw-700" id="thuong_tien_${nv.id}" style="color:${mucThuong?'var(--gold)':'var(--muted)'}">
+        ${mucThuong ? fmt(mucThuong)+' đ' : '<span style="color:#ccc">—</span>'}
+      </td>
+    </tr>`;
+  });
+
+  const html = `
+    <!-- Thống kê nhanh -->
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+      <div style="flex:1;min-width:120px;background:linear-gradient(135deg,#c8972a,#f0c040);border-radius:10px;padding:10px 14px;color:#1a3a2a;text-align:center">
+        <div style="font-size:11px;font-weight:600;opacity:.8">⭐ Loại S</div>
+        <div style="font-size:24px;font-weight:900">${demS}</div>
+        <div style="font-size:10px;opacity:.75">nhân viên</div>
+      </div>
+      <div style="flex:1;min-width:120px;background:linear-gradient(135deg,#166534,#22c55e);border-radius:10px;padding:10px 14px;color:#fff;text-align:center">
+        <div style="font-size:11px;font-weight:600;opacity:.85">✅ Loại A</div>
+        <div style="font-size:24px;font-weight:900">${demA}</div>
+        <div style="font-size:10px;opacity:.8">nhân viên</div>
+      </div>
+      <div style="flex:1;min-width:120px;background:linear-gradient(135deg,#1d4ed8,#60a5fa);border-radius:10px;padding:10px 14px;color:#fff;text-align:center">
+        <div style="font-size:11px;font-weight:600;opacity:.85">📋 Loại B</div>
+        <div style="font-size:24px;font-weight:900">${demB}</div>
+        <div style="font-size:10px;opacity:.8">nhân viên</div>
+      </div>
+      <div style="flex:1;min-width:120px;background:#f1f5f9;border-radius:10px;padding:10px 14px;color:#64748b;text-align:center;border:2px dashed #cbd5e1">
+        <div style="font-size:11px;font-weight:600">❌ Chưa xếp</div>
+        <div style="font-size:24px;font-weight:900">${demKhong}</div>
+        <div style="font-size:10px">nhân viên</div>
+      </div>
+    </div>
+
+    <div class="card mt-16">
+      <div class="card-header">
+        <h2>🏆 Bảng Thưởng Chuyên Cần – Tháng ${m}/${y}</h2>
+        <span style="font-size:12px;color:var(--muted);font-weight:400">${allNV.length} nhân viên</span>
+      </div>
+      <div class="card-body">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:36px;text-align:center">STT</th>
+                <th>Mã NV</th>
+                <th>Họ Tên</th>
+                <th>Loại NV</th>
+                <th style="text-align:center">Ngày Công</th>
+                <th style="text-align:center;min-width:190px">Chọn Xếp Loại</th>
+                <th style="text-align:center">Xếp Loại</th>
+                <th style="text-align:right">Thưởng</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+            <tfoot>
+              <tr style="background:var(--green-deep)">
+                <td colspan="7" style="color:var(--white);font-weight:700;padding:10px 12px">
+                  💰 Tổng Chi Thưởng Tháng ${m}/${y}
+                </td>
+                <td class="td-num fw-700 thuong-grand-total" style="color:var(--gold-light);font-size:15px;padding:10px 12px">
+                  ${fmt(totalThuong)} đ
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-16" style="background:linear-gradient(135deg,#7c3a00,#c8972a);border:none">
+      <div class="card-body" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>
+          <div style="color:rgba(255,255,255,.75);font-size:12px;margin-bottom:3px">TỔNG CHI THƯỞNG CHUYÊN CẦN</div>
+          <div style="color:rgba(255,255,255,.85);font-size:13px">
+            Tháng ${m}/${y} · ${allNV.length} nhân viên
+            &nbsp;·&nbsp; ⭐ ${demS}S &nbsp; ✅ ${demA}A &nbsp; 📋 ${demB}B
+          </div>
+        </div>
+        <div style="color:#fff8e1;font-size:28px;font-weight:800 thuong-grand-total">${fmt(totalThuong)} đ</div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('thuongContainer').innerHTML = html;
+}
+
+function exportThuongExcel() {
+  const ym = document.getElementById('thuongThang').value;
+  if (!ym) return alert('Chưa chọn tháng!');
+  const [y, m] = ym.split('-');
+  const allNV = nhanVienList.filter(n => n.trangThai === 'active');
+
+  let csv = `\uFEFFBảng Thưởng Chuyên Cần – VƯỜN MAI HỮU ĐỨC\n`;
+  csv += `Tháng ${m}/${y}\n\n`;
+  csv += `Mã NV,Họ Tên,Loại NV,Ngày Công,Xếp Loại,Mức Thưởng (đ)\n`;
+
+  let total = 0;
+  allNV.forEach(nv => {
+    const loai = chamCongData[getThuongLoaiKey(ym, nv.id)] || '';
+    const muc  = loai ? THUONG_MUC[loai] : 0;
+    const nc   = tinhNgayCong(ym, nv.id);
+    total += muc;
+    csv += `${nv.id},"${nv.ten}","${nv.loai}",${nc},"Loại ${loai||'—'}",${muc||''}\n`;
+  });
+  csv += `,,,,Tổng,${total}\n`;
+
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Thuong_${m}-${y}.csv`;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js")
+      .then(reg => console.log("✅ PWA Service Worker:", reg.scope))
+      .catch(err => console.log("❌ SW error:", err));
+  });
+}
+</script>
+</body>
+</html>
